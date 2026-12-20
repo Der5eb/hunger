@@ -9,6 +9,7 @@
 - **Formkarte:** „Neu“ und „Bearbeiten“ liegen als Karte über der aktuellen Seite (`?form=neu`, `?form=bearbeiten`). Die Zurück-Taste schließt sie.
 - **Einkaufen:** Schalter an den Zutaten. Abhaken, was da ist; der Rest geht zeilenweise in die Zwischenablage. Zwischenüberschriften werden nicht kopiert, Haken nicht gespeichert.
 - **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
+- **Dunkelmodus:** folgt automatisch der Einstellung des Geräts, alle Farben stehen oben in `App.css`.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.
 
 ## Umstellung
