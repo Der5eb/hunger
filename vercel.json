@@ -1,5 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/rezept/:slug", "destination": "https://hunger.sebastianmeger.de/#/rezept/:slug", "permanent": false },
+    { "source": "/(.*)", "destination": "https://hunger.sebastianmeger.de/", "permanent": false }
   ]
 }

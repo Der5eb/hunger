@@ -2,7 +2,7 @@ name: Veröffentlichen
 
 on:
   push:
-    branches: [main, hunger-2.0]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -17,8 +17,7 @@
 - **Dunkelmodus:** folgt automatisch der Einstellung des Geräts, alle Farben stehen oben in `App.css`.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.
 
-## Umstellung
-1. Branch `hunger-2.0` läuft auf GitHub Pages (Testadresse). Vercel baut weiter nur `main` und bleibt unverändert online.
-2. Endgültige Adresse ist `hunger.sebastianmeger.de` auf eigenem Webspace: HTTPS einschalten, eigener FTP-Zugang nur für diesen Ordner, Secrets `FTP_SERVER`, `FTP_USER`, `FTP_PASSWORD` bei GitHub. Danach lädt jeder Push die App per `scripts/webspace.sh` hoch. Verworfen: CNAME auf GitHub Pages (Tarif ohne DNS-Einstellungen).
-3. Zu zweit testen.
-4. In Supabase die Site-URL umstellen, Vercel trennen, Branch nach `main` übernehmen.
+## Betrieb
+- **Adresse:** `hunger.sebastianmeger.de` auf eigenem Webspace. Jeder Push auf `main` testet, baut und lädt die App per `scripts/webspace.sh` hoch (Secrets `FTP_SERVER`, `FTP_USER`, `FTP_PASSWORD`). Verworfen: CNAME auf GitHub Pages (Tarif ohne DNS-Einstellungen).
+- **GitHub Pages:** bekommt denselben Stand als Ausweichadresse.
+- **Vercel:** liefert die App nicht mehr aus, sondern leitet alte Links auf die neue Adresse weiter (`vercel.json`). Kann gelöscht werden, sobald niemand die alten Links mehr nutzt.
