@@ -4,7 +4,8 @@ import FavoriteButton from './FavoriteButton'
 
 const placeholder = `${import.meta.env.BASE_URL}placeholder.webp`
 
-function RecipeCard({ recipe }) {
+// hits: Zutaten, wegen denen das Rezept in der Suche auftaucht
+function RecipeCard({ recipe, hits = [] }) {
   return (
     <div className="recipe-card-wrapper">
       <div className="recipe-card-favorite">
@@ -16,6 +17,7 @@ function RecipeCard({ recipe }) {
         </div>
         <div className="recipe-card-body">
           <h2 className="recipe-card-title">{recipe.title}</h2>
+          {hits.length > 0 && <p className="recipe-card-hits">{hits.join(', ')}</p>}
           {recipe.duration && (
             <span className="recipe-card-duration">
               <Clock size={14} /> {recipe.duration}

@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useState, useRef } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Clock, User, Pencil, Trash2 } from 'lucide-react'
+import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ChefHat, Clock, User, Pencil, Trash2 } from 'lucide-react'
 import { supabase } from "../lib/supabase";
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
+import CookMode from "../components/CookMode";
 import FavoriteButton from "../components/FavoriteButton";
 import Ingredients from "../components/Ingredients";
 import ShareButton from '../components/ShareButton';
@@ -13,8 +14,18 @@ const HERO_MIN = 100;
 const SCROLL_RANGE = 240;
 const placeholder = `${import.meta.env.BASE_URL}placeholder.webp`;
 
+// Mengen im Text der Zubereitung, z. B. "200 ml Wasser"
+const STEP_AMOUNT = /\d\s*(g|kg|ml|l|el|tl)\b/i;
+
 function RecipeDetailPage() {
     const { slug } = useParams();
+    return <RecipeDetail key={slug} slug={slug} />;
+}
+
+function RecipeDetail({ slug }) {
+    const cooking = useSearchParams()[0].has('kochen');
+    const [factor, setFactor] = useState(1); // Menge im Verhältnis zum Rezept
+    const [doneSteps, setDoneSteps] = useState(new Set());
     const { user } = useAuth()
     const { recipes, failed, reload } = useRecipes()
     const navigate = useNavigate()
@@ -96,6 +107,10 @@ function RecipeDetailPage() {
         );
     }
 
+    const stepNote = factor !== 1 && recipe.steps?.some(step => STEP_AMOUNT.test(step)) && (
+        <p className="step-note">Mengen im Text gelten für das Originalrezept.</p>
+    );
+
     return (
     <div className="page-content">
         <div className="detail-page">
@@ -145,11 +160,15 @@ function RecipeDetailPage() {
             <div className="detail-content">
                 <div className="detail-body">
                     {recipe.ingredients?.length > 0 && (
-                        <Ingredients key={recipe.ingredients.join('\n')} items={recipe.ingredients} />
+                        <Ingredients key={recipe.ingredients.join('\n')} items={recipe.ingredients} factor={factor} setFactor={setFactor} />
                     )}
                     {recipe.steps?.length > 0 && (
                         <div className="detail-section">
-                            <h2>Zubereitung</h2>
+                            <div className="section-head">
+                                <h2>Zubereitung</h2>
+                                <Link to={{ search: '?kochen' }} className="cook-btn"><ChefHat size={18} /> Kochen</Link>
+                            </div>
+                            {stepNote}
                             <ol className="steps-list">
                                 {recipe.steps.map((step, i) => (
                                     <li key={i}>{step}</li>
@@ -177,6 +196,9 @@ function RecipeDetailPage() {
                 )}
             </div>
         </div>
+        {cooking && recipe.steps?.length > 0 && (
+            <CookMode recipe={recipe} factor={factor} stepNote={stepNote} done={doneSteps} setDone={setDoneSteps} />
+        )}
     </div>
 );
 }

@@ -8,6 +8,9 @@
 - **Zugriff:** Lesen ohne Anmeldung, damit geteilte Links funktionieren. Anlegen, Bearbeiten, Löschen und Favoriten nur mit Anmeldung.
 - **Formkarte:** „Neu“ und „Bearbeiten“ liegen als Karte über der aktuellen Seite (`?form=neu`, `?form=bearbeiten`). Die Zurück-Taste schließt sie.
 - **Einkaufen:** Schalter an den Zutaten. Abhaken, was da ist; der Rest geht zeilenweise in die Zwischenablage. Zwischenüberschriften werden nicht kopiert, Haken nicht gespeichert.
+- **Portionsrechner:** rechnet beim Anzeigen um, gespeichert wird nichts. Steht „Für 4 Brötchen:“ in der ersten Zutatenzeile, erscheint ein Zähler, sonst feste Faktoren. Eine angetippte Menge lässt sich eingeben, der Rest passt sich an. Unklare Mengen bleiben stehen und werden markiert. Zeiten und Mengen im Zubereitungstext werden nicht umgerechnet.
+- **Kochmodus:** `?kochen` über dem Rezept, Schritte zum Abhaken, Display bleibt an (Wake Lock).
+- **Suche:** Titel und Zutaten, Titel zuerst.
 - **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
 - **Dunkelmodus:** folgt automatisch der Einstellung des Geräts, alle Farben stehen oben in `App.css`.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.

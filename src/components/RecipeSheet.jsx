@@ -3,6 +3,7 @@ import { matchPath, Navigate, useLocation, useNavigate, useSearchParams } from '
 import { X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
+import { useLeave } from '../lib/useLeave'
 import RecipeForm from './RecipeForm'
 
 // Formkarte über der aktuellen Seite, gesteuert über ?form=neu bzw. ?form=bearbeiten.
@@ -21,7 +22,7 @@ function RecipeSheet() {
 function Sheet({ slug }) {
   const { recipes, reload } = useRecipes()
   const navigate = useNavigate()
-  const location = useLocation()
+  const leave = useLeave()
   const dialogRef = useRef(null)
   const dirtyRef = useRef(false)
   const [loaded, setLoaded] = useState(null) // null = lädt, false = Fehler
@@ -35,11 +36,6 @@ function Sheet({ slug }) {
 
   // Vor dem Bearbeiten den neuesten Stand holen, um nichts vom anderen zu überschreiben.
   useEffect(() => { reload().then(setLoaded) }, [reload])
-
-  function leave() {
-    if (location.key !== 'default') navigate(-1)
-    else navigate(location.pathname, { replace: true })
-  }
 
   function requestClose() {
     if (dirtyRef.current && !window.confirm('Deine Eingaben sind noch nicht gespeichert. Trotzdem schließen?')) return

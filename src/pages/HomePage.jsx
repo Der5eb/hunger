@@ -1,5 +1,6 @@
 import { useRecipes } from "../context/RecipesContext";
 import { useScrollMemory } from "../lib/useScrollMemory";
+import { searchRecipes } from "../lib/recipe";
 import ProfileMenu from "../components/ProfileMenu";
 import RecipeCard from "../components/RecipeCard";
 
@@ -19,10 +20,8 @@ function HomePage() {
     setFilter({ ...filter, tags });
   }
 
-  const filtered = recipes.filter((recipe) => {
-    const matchesSearch = recipe.title.toLowerCase().includes(search.toLowerCase());
-    return matchesSearch && activeTags.every((tag) => recipe.tags?.includes(tag));
-  });
+  const filtered = searchRecipes(recipes, search)
+    .filter(({ recipe }) => activeTags.every((tag) => recipe.tags?.includes(tag)));
 
   return (
     <div className="page-content">
@@ -35,8 +34,8 @@ function HomePage() {
         <input
           type="search"
           className="search-input"
-          placeholder="Rezept suchen..."
-          aria-label="Rezept suchen"
+          placeholder="Rezept oder Zutat suchen..."
+          aria-label="Rezept oder Zutat suchen"
           value={search}
           onChange={(e) => setFilter({ ...filter, search: e.target.value })}
         />
@@ -59,7 +58,7 @@ function HomePage() {
       </div>
 
       <div className="recipe-grid">
-        {filtered.map((recipe) => <RecipeCard key={recipe.id} recipe={recipe} />)}
+        {filtered.map(({ recipe, hits }) => <RecipeCard key={recipe.id} recipe={recipe} hits={hits} />)}
         {filtered.length === 0 && (
           <div className="empty-state">
             <p>{recipes.length === 0 ? "Noch keine Rezepte vorhanden." : "Kein Rezept passt zu Suche und Filter."}</p>
