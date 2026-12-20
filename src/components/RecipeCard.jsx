@@ -1,18 +1,18 @@
+import { Link } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import FavoriteButton from './FavoriteButton'
 
+const placeholder = `${import.meta.env.BASE_URL}placeholder.webp`
+
 function RecipeCard({ recipe }) {
   return (
-    <a href={`/rezept/${recipe.slug}`} className="recipe-card-wrapper">
+    <div className="recipe-card-wrapper">
       <div className="recipe-card-favorite">
         <FavoriteButton recipeId={recipe.id} />
       </div>
-      <div className="recipe-card">
+      <Link to={`/rezept/${recipe.slug}`} className="recipe-card">
         <div className="recipe-card-image">
-          {recipe.image_url
-            ? <img src={recipe.image_url} alt={recipe.title} />
-            : <img src="/placeholder.webp" alt="Kein Foto vorhanden" />
-          }
+          <img src={recipe.image_url || placeholder} alt="" loading="lazy" />
         </div>
         <div className="recipe-card-body">
           <h2 className="recipe-card-title">{recipe.title}</h2>
@@ -29,8 +29,8 @@ function RecipeCard({ recipe }) {
             </div>
           )}
         </div>
-      </div>
-    </a>
+      </Link>
+    </div>
   )
 }
 

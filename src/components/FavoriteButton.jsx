@@ -1,45 +1,18 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { useRecipes } from '../context/RecipesContext'
 import { Heart } from 'lucide-react'
 
 function FavoriteButton({ recipeId }) {
   const { user } = useAuth()
-  const [isFavorite, setIsFavorite] = useState(false)
+  const { favoriteIds, favoritesReady, toggleFavorite } = useRecipes()
   const [loading, setLoading] = useState(false)
+  const isFavorite = favoriteIds.includes(recipeId)
+  const label = isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'
 
-  useEffect(() => {
-    if (!user) return
-    async function checkFavorite() {
-      const { data } = await supabase
-        .from('favorites')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('recipe_id', recipeId)
-        .single()
-      setIsFavorite(!!data)
-    }
-    checkFavorite()
-  }, [user, recipeId])
-
-  async function toggleFavorite(e) {
-    e.preventDefault()
-    if (!user || loading) return
+  async function handleClick() {
     setLoading(true)
-
-    if (isFavorite) {
-      await supabase
-        .from('favorites')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('recipe_id', recipeId)
-      setIsFavorite(false)
-    } else {
-      await supabase
-        .from('favorites')
-        .insert({ user_id: user.id, recipe_id: recipeId })
-      setIsFavorite(true)
-    }
+    await toggleFavorite(recipeId)
     setLoading(false)
   }
 
@@ -47,12 +20,14 @@ function FavoriteButton({ recipeId }) {
 
   return (
     <button
-      onClick={toggleFavorite}
-      className={`favorite-btn ${isFavorite ? 'favorite-btn--active' : ''}`}
-      disabled={loading}
-      title={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+      onClick={handleClick}
+      className="round-btn"
+      disabled={loading || !favoritesReady}
+      title={label}
+      aria-label={label}
+      aria-pressed={isFavorite}
     >
-      <Heart size={22} fill={isFavorite ? '#e05555' : 'none'} color={isFavorite ? '#e05555' : '#777777'}/>
+      <Heart size={20} fill={isFavorite ? '#e05555' : 'none'} color={isFavorite ? '#e05555' : 'currentColor'} />
     </button>
   )
 }

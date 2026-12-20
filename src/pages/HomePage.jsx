@@ -1,75 +1,56 @@
-import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";
+import { useRecipes } from "../context/RecipesContext";
+import { useScrollMemory } from "../lib/useScrollMemory";
+import ProfileMenu from "../components/ProfileMenu";
 import RecipeCard from "../components/RecipeCard";
 
 function HomePage() {
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [activeTags, setActiveTags] = useState([]);
-  const allTags = [...new Set(recipes.flatMap((r) => r.tags ?? []))];
-  const scrollKey = "homepage-scroll";
+  const { recipes, failed, filter, setFilter } = useRecipes();
+  const { search, tags: activeTags } = filter;
+  useScrollMemory("homepage-scroll", !!recipes);
 
-useEffect(() => {
-  const container = document.querySelector(".app-main");
-  if (!container) return;
-  const onScroll = () => sessionStorage.setItem(scrollKey, container.scrollTop);
-  container.addEventListener("scroll", onScroll, { passive: true });
-  return () => container.removeEventListener("scroll", onScroll);
-}, []);
-
-useEffect(() => {
-  if (loading) return; // warten bis Rezepte da sind
-  const container = document.querySelector(".app-main");
-  const saved = sessionStorage.getItem(scrollKey);
-  if (container && saved) {
-    container.scrollTop = parseInt(saved, 10);
+  if (!recipes) {
+    return <p className="page-note">{failed ? "Die Rezepte konnten nicht geladen werden. Bitte lade die Seite neu." : "Lädt..."}</p>;
   }
-}, [loading]); // feuert wenn loading → false
+
+  const allTags = [...new Set(recipes.flatMap((r) => r.tags ?? []))];
 
   function toggleTag(tag) {
-    setActiveTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
+    const tags = activeTags.includes(tag) ? activeTags.filter((t) => t !== tag) : [...activeTags, tag];
+    setFilter({ ...filter, tags });
   }
 
   const filtered = recipes.filter((recipe) => {
     const matchesSearch = recipe.title.toLowerCase().includes(search.toLowerCase());
-    const matchesTag = activeTags.length === 0 || activeTags.every((tag) => recipe.tags?.includes(tag));
-    return matchesSearch && matchesTag;
+    return matchesSearch && activeTags.every((tag) => recipe.tags?.includes(tag));
   });
-
-  useEffect(() => {
-    async function fetchRecipes() {
-      const { data, error } = await supabase.from("recipes").select("*").order("created_at", { ascending: false });
-
-      if (!error) setRecipes(data);
-      setLoading(false);
-    }
-    fetchRecipes();
-  }, []);
-
-  if (loading) return <p style={{ padding: "2rem" }}>Lädt...</p>;
 
   return (
     <div className="page-content">
-      <h1 style={{ padding: "2rem 2rem 0", fontSize: "2rem", color: "var(--text)" }}>Alle Rezepte</h1>
+      <div className="page-header">
+        <h1 className="page-title">Alle Rezepte</h1>
+        <ProfileMenu />
+      </div>
 
       <div className="filter-bar">
         <input
+          type="search"
           className="search-input"
           placeholder="Rezept suchen..."
+          aria-label="Rezept suchen"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => setFilter({ ...filter, search: e.target.value })}
         />
         <div className="filter-tags">
           <button
             className={`tag-option ${activeTags.length === 0 ? "tag-option--active" : ""}`}
-            onClick={() => setActiveTags([])}>
+            onClick={() => setFilter({ ...filter, tags: [] })}>
             Alle
           </button>
           {allTags.map((tag) => (
             <button
               key={tag}
               className={`tag-option ${activeTags.includes(tag) ? "tag-option--active" : ""}`}
+              aria-pressed={activeTags.includes(tag)}
               onClick={() => toggleTag(tag)}>
               {tag}
             </button>
@@ -78,18 +59,11 @@ useEffect(() => {
       </div>
 
       <div className="recipe-grid">
-        {filtered.length === 0 ? (
+        {filtered.map((recipe) => <RecipeCard key={recipe.id} recipe={recipe} />)}
+        {filtered.length === 0 && (
           <div className="empty-state">
-            {search || activeTags ? (
-              <p>
-                Keine Rezepte gefunden für "<strong>{search || activeTags}</strong>"
-              </p>
-            ) : (
-              <p>Noch keine Rezepte vorhanden.</p>
-            )}
+            <p>{recipes.length === 0 ? "Noch keine Rezepte vorhanden." : "Kein Rezept passt zu Suche und Filter."}</p>
           </div>
-        ) : (
-          filtered.map((recipe) => <RecipeCard key={recipe.id} recipe={recipe} />)
         )}
       </div>
     </div>

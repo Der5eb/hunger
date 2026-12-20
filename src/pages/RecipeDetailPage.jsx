@@ -1,50 +1,51 @@
-import { useEffect, useState, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { ArrowLeft, Clock, User, Pencil, Trash2 } from 'lucide-react'
 import { supabase } from "../lib/supabase";
-import FavoriteButton from "../components/FavoriteButton";
-import { Clock, User, Pencil, Trash2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useRecipes } from '../context/RecipesContext'
+import FavoriteButton from "../components/FavoriteButton";
+import Ingredients from "../components/Ingredients";
 import ShareButton from '../components/ShareButton';
 
+const HERO_MAX = 340;
+const HERO_MIN = 100;
+const SCROLL_RANGE = 240;
+const placeholder = `${import.meta.env.BASE_URL}placeholder.webp`;
+
 function RecipeDetailPage() {
-    const { id } = useParams();
     const { slug } = useParams();
     const { user } = useAuth()
+    const { recipes, failed, reload } = useRecipes()
     const navigate = useNavigate()
-    const [recipe, setRecipe] = useState(null);
-    const [loading, setLoading] = useState(true);
     const [deleteConfirm, setDeleteConfirm] = useState(false)
+    const [deleteError, setDeleteError] = useState(false)
     const rafRef = useRef(null);
     const heroRef = useRef(null);
     const imgRef = useRef(null);
     const overlayRef = useRef(null);
     const metaRef = useRef(null);
     const tagsRef = useRef(null);
-    const favRef = useRef(null);
-    const shareRef = useRef(null);
+    const toolsRef = useRef(null);
+
+    const recipe = recipes?.find(r => r.slug === slug);
 
     async function handleDelete() {
-        await supabase.from('recipes').delete().eq('id', recipe.id)
-        navigate('/')
+        // single() meldet auch den Fall, dass ohne gültige Anmeldung nichts gelöscht wurde.
+        const { error } = await supabase.from('recipes').delete().eq('id', recipe.id).select('id').single()
+        if (error) return setDeleteError(true)
+        await reload()
+        navigate('/', { replace: true })
     }
 
-    useEffect(() => {
-        async function fetchRecipe() {
-            const { data, error } = await supabase.from('recipes').select('*').eq('slug', slug).single()
-            if (!error) setRecipe(data);
-            setLoading(false);
-        }
-        fetchRecipe();
-    }, [id]);
+    useLayoutEffect(() => {
+        document.querySelector('.app-main').scrollTop = 0;
+    }, [slug]);
 
     // Scroll-Effekt direkt auf DOM — kein React State, kein Re-render
     useEffect(() => {
         const scrollContainer = document.querySelector('.app-main');
         if (!scrollContainer) return;
-
-        const HERO_MAX = 400;
-        const HERO_MIN = 100;
-        const SCROLL_RANGE = 300;
 
         const onScroll = () => {
             if (rafRef.current) return;
@@ -62,15 +63,17 @@ function RecipeDetailPage() {
                 // Titel-Größe
                 const titleSize = 2 - (2 - 1.4) * progress;
                 const titleEl = overlayRef.current?.querySelector('.detail-title');
-                if (titleEl) titleEl.style.fontSize = `${titleSize}rem`;
+                if (titleEl) {
+                    titleEl.style.fontSize = `${titleSize}rem`;
+                    titleEl.style.marginLeft = `${2.75 * progress}rem`; // Platz für den Zurück-Button
+                }
 
-                // Meta/Tags/Buttons ausblenden
+                // Meta/Tags/Buttons ausblenden, der Zurück-Button bleibt
                 const metaOpacity = Math.max(0, 1 - progress * 2);
-                const fadeEls = [metaRef.current, tagsRef.current, favRef.current, shareRef.current];
-                fadeEls.forEach(el => {
+                [metaRef.current, tagsRef.current, toolsRef.current].forEach(el => {
                     if (!el) return;
                     el.style.opacity = metaOpacity;
-                    el.style.pointerEvents = metaOpacity <= 0 ? 'none' : 'auto';
+                    el.style.visibility = metaOpacity <= 0 ? 'hidden' : 'visible';
                 });
 
                 rafRef.current = null;
@@ -81,38 +84,35 @@ function RecipeDetailPage() {
         return () => {
             scrollContainer.removeEventListener('scroll', onScroll);
             if (rafRef.current) cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
         };
     }, []);
 
-    if (loading) return <p style={{ padding: "2rem" }}>Lädt...</p>;
-    if (!recipe) return <p style={{ padding: "2rem" }}>Rezept nicht gefunden.</p>;
+    if (!recipe) {
+        if (!recipes && !failed) return <p className="page-note">Lädt...</p>;
+        return (
+            <p className="page-note">
+                {recipes ? 'Rezept nicht gefunden.' : 'Das Rezept konnte nicht geladen werden. Bitte lade die Seite neu.'}
+                {' '}<Link to="/">Zu allen Rezepten</Link>
+            </p>
+        );
+    }
 
     return (
     <div className="page-content">
         <div className="detail-page">
             {/* Sticky-Anker: height:0 klebt oben, beeinflusst Flow nicht */}
             <div style={{ position: 'sticky', top: 0, height: 0, zIndex: 100 }}>
-                <div ref={heroRef} className="detail-hero">
+                <div ref={heroRef} className="detail-hero" style={{ height: HERO_MAX }}>
                     <img
                         ref={imgRef}
-                        src={recipe.image_url || '/placeholder.webp'}
-                        alt={recipe.title}
-                        onError={e => { e.target.src = '/placeholder.webp' }}
+                        src={recipe.image_url || placeholder}
+                        alt=""
+                        onError={e => { e.target.onerror = null; e.target.src = placeholder }}
                         style={{ transform: 'scale(1.15)', transformOrigin: 'top center' }}
                     />
                     <div ref={overlayRef} className="detail-hero-overlay">
-                        <h1
-                            className="detail-title"
-                            style={{
-                                fontSize: '2rem',
-                                display: '-webkit-box',
-                                WebkitLineClamp: 3,
-                                WebkitBoxOrient: 'vertical',
-                                overflow: 'hidden'
-                            }}
-                        >
-                            {recipe.title}
-                        </h1>
+                        <h1 className="detail-title">{recipe.title}</h1>
                         <div ref={metaRef} className="detail-meta">
                             {recipe.duration && <span><Clock size={18} /> {recipe.duration}</span>}
                             {recipe.author && <span><User size={18} /> {recipe.author}</span>}
@@ -125,30 +125,29 @@ function RecipeDetailPage() {
                             </div>
                         )}
                     </div>
-                    <div ref={favRef} className="detail-favorite">
+                    <Link to="/" className="round-btn detail-back" aria-label="Zu allen Rezepten" title="Zu allen Rezepten">
+                        <ArrowLeft size={20} />
+                    </Link>
+                    <div ref={toolsRef} className="detail-tools">
+                        {user && (
+                            <Link to={{ search: '?form=bearbeiten' }} className="round-btn" aria-label="Bearbeiten" title="Bearbeiten">
+                                <Pencil size={18} />
+                            </Link>
+                        )}
                         <FavoriteButton recipeId={recipe.id} />
-                    </div>
-                    <div ref={shareRef} className="detail-share">
                         <ShareButton title={recipe.title} />
                     </div>
                 </div>
             </div>
 
             {/* Spacer: hält den Platz den der Hero visuell einnimmt */}
-            <div style={{ height: '400px', flexShrink: 0 }} />
+            <div style={{ height: HERO_MAX, flexShrink: 0 }} />
 
             {/* Content: Geschwister vom Spacer, NICHT drin verschachtelt */}
             <div className="detail-content">
                 <div className="detail-body">
                     {recipe.ingredients?.length > 0 && (
-                        <div className="detail-section">
-                            <h2>Zutaten</h2>
-                            <ul className="ingredient-list">
-                                {recipe.ingredients.map((item, i) => (
-                                    <li key={i}>{item}</li>
-                                ))}
-                            </ul>
-                        </div>
+                        <Ingredients key={recipe.ingredients.join('\n')} items={recipe.ingredients} />
                     )}
                     {recipe.steps?.length > 0 && (
                         <div className="detail-section">
@@ -163,18 +162,17 @@ function RecipeDetailPage() {
                 </div>
                 {user && (
                     <div className="detail-actions">
-                        <a href={`/rezept/${recipe.slug}/bearbeiten`} className="edit-btn btn--ghost">
-                            <Pencil size={20} /> Bearbeiten
-                        </a>
                         {deleteConfirm ? (
                             <div className="delete-confirm">
-                                <span>Wirklich löschen?</span>
-                                <button className="btn btn--danger" onClick={handleDelete}>Ja, löschen</button>
-                                <button className="btn btn--ghost" onClick={() => setDeleteConfirm(false)}>Abbrechen</button>
+                                <span>{deleteError ? 'Löschen hat nicht geklappt.' : 'Wirklich löschen?'}</span>
+                                <button className="btn btn--danger" onClick={handleDelete}>
+                                    {deleteError ? 'Noch einmal' : 'Ja, löschen'}
+                                </button>
+                                <button className="btn btn--muted" onClick={() => { setDeleteConfirm(false); setDeleteError(false) }}>Abbrechen</button>
                             </div>
                         ) : (
-                            <button className="edit-btn btn--ghost" onClick={() => setDeleteConfirm(true)}>
-                                <Trash2 size={20} /> Löschen
+                            <button className="btn btn--muted" onClick={() => setDeleteConfirm(true)}>
+                                <Trash2 size={18} /> Rezept löschen
                             </button>
                         )}
                     </div>
