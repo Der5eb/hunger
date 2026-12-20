@@ -32,24 +32,24 @@
 /* Dunkelmodus: folgt der Einstellung des Geräts */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171511;
-    --surface: #221f1a;
-    --text: #f3efe6;
-    --text-muted: #b3aa9a;
-    --gold-light: #3b3320;
+    --bg: #121417;
+    --surface: #1c1f24;
+    --text: #eef0f3;
+    --text-muted: #a5abb5;
+    --gold-light: #2b3038;
     --accent: #e0bb50;
-    --border: #39342b;
-    --chip: #2d2922;
-    --chip-border: #453f34;
-    --switch-off: #5c564a;
+    --border: #2f343c;
+    --chip: #272b32;
+    --chip-border: #3c424c;
+    --switch-off: #535a66;
     --error: #f29a9a;
-    --nav: #221f1a;
-    --nav-glass: rgba(40,36,29,0.82);
+    --nav: #1c1f24;
+    --nav-glass: rgba(34,38,45,0.82);
     --nav-hover: rgba(235,201,97,0.16);
     --nav-active: rgba(235,201,97,0.2);
-    --glass: rgba(30,27,22,0.74);
+    --glass: rgba(24,27,32,0.74);
     --glass-line: rgba(255,255,255,0.12);
-    --glass-btn: rgba(30,27,22,0.7);
+    --glass-btn: rgba(24,27,32,0.7);
     --shadow: 0 2px 12px rgba(0,0,0,0.4);
   }
 
