@@ -70,14 +70,14 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Geist', 'DM Sans', sans-serif;
+  font-family: 'Geist Variable', system-ui, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   dynamic-range-limit: standard; /* HDR-Fotos leuchten nicht heller als die anderen */
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Geist', 'DM Sans', sans-serif;
+  font-family: 'Geist Variable', system-ui, sans-serif;
   text-align: left;
 }
 
@@ -161,7 +161,7 @@ input, textarea {
 
 .sidebar-logo {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-top: 0.4rem;
   text-decoration: none;
   color: var(--text);
@@ -774,7 +774,7 @@ input, textarea {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   color: white;
   margin-bottom: 0.5rem;
@@ -1423,7 +1423,7 @@ input, textarea {
 .login-title {
   color: var(--text);
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.4rem;
 }
 
