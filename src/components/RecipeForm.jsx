@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
 import { toLines, uniqueSlug } from '../lib/recipe'
 
+// Das Foto wird verkleinert und neu gezeichnet. Dabei fällt auch die HDR-Schicht von Handyfotos weg.
 async function uploadImage(file) {
   const compressed = await imageCompression(file, {
     maxSizeMB: 0.5,

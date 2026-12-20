@@ -71,6 +71,7 @@ body {
   font-family: 'Geist', 'DM Sans', sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  dynamic-range-limit: standard; /* HDR-Fotos leuchten nicht heller als die anderen */
 }
 
 h1, h2, h3, h4, h5, h6 {
