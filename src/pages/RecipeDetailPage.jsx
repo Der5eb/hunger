@@ -26,6 +26,7 @@ function RecipeDetailPage() {
     const overlayRef = useRef(null);
     const metaRef = useRef(null);
     const tagsRef = useRef(null);
+    const backRef = useRef(null);
     const toolsRef = useRef(null);
 
     const recipe = recipes?.find(r => r.slug === slug);
@@ -63,14 +64,11 @@ function RecipeDetailPage() {
                 // Titel-Größe
                 const titleSize = 2 - (2 - 1.4) * progress;
                 const titleEl = overlayRef.current?.querySelector('.detail-title');
-                if (titleEl) {
-                    titleEl.style.fontSize = `${titleSize}rem`;
-                    titleEl.style.marginLeft = `${2.75 * progress}rem`; // Platz für den Zurück-Button
-                }
+                if (titleEl) titleEl.style.fontSize = `${titleSize}rem`;
 
-                // Meta/Tags/Buttons ausblenden, der Zurück-Button bleibt
+                // Meta/Tags/Buttons ausblenden
                 const metaOpacity = Math.max(0, 1 - progress * 2);
-                [metaRef.current, tagsRef.current, toolsRef.current].forEach(el => {
+                [metaRef.current, tagsRef.current, backRef.current, toolsRef.current].forEach(el => {
                     if (!el) return;
                     el.style.opacity = metaOpacity;
                     el.style.visibility = metaOpacity <= 0 ? 'hidden' : 'visible';
@@ -125,7 +123,7 @@ function RecipeDetailPage() {
                             </div>
                         )}
                     </div>
-                    <Link to="/" className="round-btn detail-back" aria-label="Zu allen Rezepten" title="Zu allen Rezepten">
+                    <Link ref={backRef} to="/" className="round-btn detail-back" aria-label="Zu allen Rezepten" title="Zu allen Rezepten">
                         <ArrowLeft size={20} />
                     </Link>
                     <div ref={toolsRef} className="detail-tools">
