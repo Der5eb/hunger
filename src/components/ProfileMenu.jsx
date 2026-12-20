@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LogIn, LogOut, User } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -7,6 +8,21 @@ import { useAuth } from '../context/AuthContext'
 function ProfileMenu() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const menuRef = useRef(null)
+
+  // Tippen daneben oder Escape schließt das Menü.
+  useEffect(() => {
+    const close = e => {
+      if (!menuRef.current?.open) return
+      if (e.type === 'keydown' ? e.key === 'Escape' : !menuRef.current.contains(e.target)) menuRef.current.open = false
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [])
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -14,11 +30,11 @@ function ProfileMenu() {
   }
 
   if (!user) {
-    return <Link to="/login" className="profile-login"><LogIn size={18} /> Login</Link>
+    return <Link to="/login" className="profile-login" viewTransition><LogIn size={18} /> Login</Link>
   }
 
   return (
-    <details className="profile">
+    <details className="profile" ref={menuRef}>
       <summary aria-label="Profil"><User size={20} /></summary>
       <div className="profile-menu">
         <p>{user.user_metadata?.display_name || user.email}</p>

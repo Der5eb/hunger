@@ -3,6 +3,7 @@ import { useScrollMemory } from "../lib/useScrollMemory";
 import { searchRecipes } from "../lib/recipe";
 import ProfileMenu from "../components/ProfileMenu";
 import RecipeCard from "../components/RecipeCard";
+import { CardSkeletons } from "../components/Skeletons";
 
 function HomePage() {
   const { recipes, failed, filter, setFilter } = useRecipes();
@@ -10,7 +11,17 @@ function HomePage() {
   useScrollMemory("homepage-scroll", !!recipes);
 
   if (!recipes) {
-    return <p className="page-note">{failed ? "Die Rezepte konnten nicht geladen werden. Bitte lade die Seite neu." : "Lädt..."}</p>;
+    return (
+      <div className="page-content">
+        <div className="page-header">
+          <h1 className="page-title">Alle Rezepte</h1>
+          <ProfileMenu />
+        </div>
+        {failed
+          ? <p className="page-note">Die Rezepte konnten nicht geladen werden. Bitte lade die Seite neu.</p>
+          : <CardSkeletons />}
+      </div>
+    );
   }
 
   const allTags = [...new Set(recipes.flatMap((r) => r.tags ?? []))];
@@ -42,6 +53,7 @@ function HomePage() {
         <div className="filter-tags">
           <button
             className={`tag-option ${activeTags.length === 0 ? "tag-option--active" : ""}`}
+            aria-pressed={activeTags.length === 0}
             onClick={() => setFilter({ ...filter, tags: [] })}>
             Alle
           </button>

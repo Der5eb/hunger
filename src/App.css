@@ -16,6 +16,8 @@
   --chip-border: #d8d4cc;
   --switch-off: #b8b1a3;
   --error: #b93636;
+  --danger: #c43d3d;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --nav: #ebc961;
   --nav-glass: rgba(234,195,78,0.85);
   --nav-hover: rgba(0,0,0,0.1);
@@ -77,6 +79,25 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Geist', 'DM Sans', sans-serif;
   text-align: left;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+input, textarea {
+  caret-color: var(--accent);
+}
+
+/* Antippen gibt sofort sichtbar nach */
+.round-btn:active,
+.tag-option:active,
+.portion-step:active:not(:disabled),
+.cook-btn:active,
+.form-submit:active:not(:disabled),
+.btn:active {
+  transform: scale(0.96);
 }
 
 /* ============================================
@@ -256,8 +277,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: color 0.15s;
 }
 
-.bottom-nav-link--active,
-.bottom-nav-link:hover {
+.bottom-nav-link--active {
   color: var(--text);
   background: var(--nav-active);
 }
@@ -283,7 +303,7 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   border: none;
   text-decoration: none;
-  transition: opacity 0.15s, background 0.15s;
+  transition: opacity 0.15s, background 0.15s, transform 0.15s;
 }
 
 .btn--primary {
@@ -376,7 +396,11 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow);
   padding: 0.75rem;
   text-align: left;
+  transform-origin: top right;
+  animation: menu-in 0.16s var(--ease-out);
 }
+
+@keyframes menu-in { from { opacity: 0; transform: scale(0.94); } }
 
 .profile-menu p {
   color: var(--text-muted);
@@ -436,13 +460,12 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.95rem;
   font-family: inherit;
   color: var(--text);
-  outline: none;
   width: 100%;
   transition: border-color 0.2s;
 }
 
 .search-input:focus {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 
 .filter-tags {
@@ -498,9 +521,12 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.5rem;
 }
 
-.recipe-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+/* Nur mit Maus: am Handy bliebe der Zustand nach dem Antippen hängen */
+@media (hover: hover) {
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
 }
 
 .recipe-card-image {
@@ -601,7 +627,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.85rem;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .tag-option:hover {
@@ -635,7 +661,8 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.3rem 0.6rem;
   font-size: 0.85rem;
   font-family: inherit;
-  outline: none;
+  color: var(--text);
+  background: var(--surface);
   width: 120px;
 }
 
@@ -646,8 +673,8 @@ h1, h2, h3, h4, h5, h6 {
    RUNDE BUTTONS (Zurück, Bearbeiten, Favorit, Teilen, Schließen)
    ============================================ */
 .round-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -664,13 +691,37 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform 0.15s ease;
 }
 
-.round-btn:hover {
-  transform: scale(1.1);
+@media (hover: hover) {
+  .round-btn:hover:not(:active) {
+    transform: scale(1.1);
+  }
 }
+
+.heart-pop {
+  animation: heart-pop 0.3s var(--ease-out);
+}
+
+@keyframes heart-pop { from { transform: scale(0.6); } }
 
 /* ============================================
    DETAIL PAGE
    ============================================ */
+/* Klebt oben, ohne Platz zu brauchen. Der Streifen verdeckt Text, der über dem Bild herausschauen würde. */
+.detail-anchor {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 100;
+}
+
+.detail-anchor::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1rem;
+  background: var(--bg);
+}
+
 .detail-hero {
   position: absolute;
   top: 0.5rem;
@@ -805,17 +856,23 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .cook-btn {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 36px;
-  padding: 0 0.9rem;
-  border-radius: 8px;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 24px;
   background: var(--gold);
   color: var(--on-gold);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: transform 0.15s;
+  view-transition-name: cook;
 }
 
 /* Portionsrechner */
@@ -857,6 +914,7 @@ h1, h2, h3, h4, h5, h6 {
   min-width: 6.5rem;
   text-align: center;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .amount {
@@ -870,6 +928,20 @@ h1, h2, h3, h4, h5, h6 {
   margin: -0.35rem 0;
   cursor: pointer;
 }
+
+/* Zeigt nach dem Umrechnen kurz, welche Mengen neu sind */
+.amount--new {
+  border-radius: 4px;
+  animation: amount-new 0.6s ease-out;
+}
+
+@keyframes amount-new { from { background: var(--gold); color: var(--on-gold); } }
+
+.ingredients-shopping {
+  animation: fade-up 0.2s var(--ease-out);
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
 
 .amount-edit input {
   width: 4.5rem;
@@ -911,7 +983,15 @@ h1, h2, h3, h4, h5, h6 {
 .cook[open] {
   display: flex;
   flex-direction: column;
+  animation: cook-in 0.3s var(--ease-out);
 }
+
+.cook[open].cook--closing {
+  animation: cook-out 0.16s ease-in forwards;
+}
+
+@keyframes cook-in { from { opacity: 0; transform: translateY(40px); } }
+@keyframes cook-out { to { opacity: 0; transform: translateY(24px); } }
 
 .cook-body {
   flex: 1;
@@ -964,6 +1044,14 @@ h1, h2, h3, h4, h5, h6 {
 .cook-steps li {
   border: 1px solid transparent;
   border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.cook-steps span,
+.ingredient-check span {
+  text-decoration: line-through transparent;
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
 
 .cook-steps label {
@@ -985,7 +1073,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .cook-steps input:checked + span {
   color: var(--text-muted);
-  text-decoration: line-through;
+  text-decoration-color: currentColor;
 }
 
 .cook-steps .cook-step--current {
@@ -1063,7 +1151,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ingredient-check input:checked + span {
-  text-decoration: line-through;
+  text-decoration-color: currentColor;
   color: var(--text-muted);
 }
 
@@ -1106,7 +1194,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn--danger {
-  background: #e05555;
+  background: var(--danger);
   color: white;
   border: none;
 }
@@ -1154,7 +1242,9 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Nicht abschalten, nur verkürzen: das Ende der Animation schließt die Karte */
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .sheet--closing, .sheet::backdrop, .sheet--closing::backdrop {
+  .sheet, .sheet--closing, .sheet::backdrop, .sheet--closing::backdrop,
+  .cook[open], .cook[open].cook--closing,
+  .profile-menu, .ingredients-shopping, .heart-pop {
     animation-duration: 1ms;
   }
 }
@@ -1232,14 +1322,13 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1rem; /* unter 16px zoomt iOS beim Antippen hinein */
   font-family: inherit;
   color: var(--text);
-  outline: none;
   transition: border-color 0.2s;
   resize: vertical;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 
 .image-upload-buttons {
@@ -1291,6 +1380,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: inherit;
   color: var(--on-gold);
   cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
 }
 
 .form-submit:disabled {
@@ -1350,10 +1440,112 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 1rem;
 }
 
+.login-card .form-submit {
+  width: 100%;
+}
+
+/* ============================================
+   LADEN: Platzhalter in der Form des Inhalts
+   ============================================ */
+.skeleton {
+  pointer-events: none;
+  animation: skeleton 1.2s ease-in-out infinite alternate;
+}
+
+.skeleton .recipe-card-image,
+.skeleton-line,
+.detail-skeleton-hero {
+  background: var(--chip);
+}
+
+.skeleton-line {
+  display: block;
+  height: 1rem;
+  width: 70%;
+  margin-top: 1rem;
+  border-radius: 4px;
+}
+
+.skeleton-line--short { width: 35%; }
+
+.detail-skeleton { padding: 0.5rem; }
+.detail-skeleton .skeleton-line { margin: 1.5rem 0.75rem 0; }
+
+.detail-skeleton-hero {
+  height: 340px;
+  border-radius: 0.5rem;
+}
+
+@keyframes skeleton { to { opacity: 0.55; } }
+
+/* ============================================
+   SEITENWECHSEL
+   Das Foto der Kachel wächst zum Kopfbild und wieder zurück, der Rest blendet über.
+   ============================================ */
+.bottom-nav { view-transition-name: bottom-nav; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+::view-transition-group(recipe-photo) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out);
+  border-radius: 0.5rem;
+  overflow: clip;
+}
+
+::view-transition-old(recipe-photo),
+::view-transition-new(recipe-photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Leiste und Kochen-Knopf bleiben über dem wachsenden Foto */
+::view-transition-group(bottom-nav),
+::view-transition-group(cook) {
+  z-index: 1;
+}
+
+.native-transition::view-transition-group(*),
+.native-transition::view-transition-old(*),
+.native-transition::view-transition-new(*) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: 1ms; }
+  .skeleton { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cook-body { scroll-behavior: smooth; }
+}
+
 /* ============================================
    HANDY
    ============================================ */
 @media (max-width: 768px) {
+  /* Schwebt unten rechts, für Angemeldete über der Leiste */
+  .cook-btn {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  body:has(.bottom-nav) .cook-btn {
+    bottom: calc(var(--bottomnav-height) + 1.25rem);
+  }
+
+  .sheet .tag-option,
+  .tag-new-input input,
+  .tag-confirm,
+  .tag-cancel { min-height: 40px; }
+  .tag-confirm,
+  .tag-cancel { min-width: 40px; }
+  .tag-new-input input { font-size: 1rem; }
+
   .profile { display: block; }
   .profile-login { display: inline-flex; }
 
@@ -1388,7 +1580,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0 1rem 1rem;
   }
 
-  .detail-content { padding: 1.5rem 1.25rem; }
+  .detail-content { padding: 1.5rem 1.25rem 5rem; }
 }
 
 :focus-visible {

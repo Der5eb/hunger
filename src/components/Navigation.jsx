@@ -39,10 +39,10 @@ function Navigation() {
   return (
     <>
       {/* Sidebar Desktop */}
-      <nav className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''}`}>
+      <nav aria-label="Hauptmenü" className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''}`}>
         <div className="sidebar-header">
           {!collapsed && (
-            <Link to="/" className="sidebar-logo">
+            <Link to="/" className="sidebar-logo" viewTransition>
               <img src={`${import.meta.env.BASE_URL}Hunger.svg`} alt="Hunger" height="28" />
             </Link>
           )}
@@ -63,6 +63,8 @@ function Navigation() {
               className={`sidebar-link ${pathname === link.to ? 'sidebar-link--active' : ''}`}
               title={collapsed ? link.label : undefined}
               aria-label={link.label}
+              aria-current={pathname === link.to ? 'page' : undefined}
+              viewTransition={typeof link.to === 'string'}
             >
               {link.icon}
               {!collapsed && <span>{link.label}</span>}
@@ -86,12 +88,14 @@ function Navigation() {
 
       {/* Bottom Nav Mobile, für Gäste gibt es dort nichts auszuwählen */}
       {user && createPortal(
-        <nav className="bottom-nav">
+        <nav className="bottom-nav" aria-label="Hauptmenü">
           {links.map(link => (
             <Link
               key={link.label}
               to={link.to}
               className={`bottom-nav-link ${pathname === link.to ? 'bottom-nav-link--active' : ''}`}
+              aria-current={pathname === link.to ? 'page' : undefined}
+              viewTransition={typeof link.to === 'string'}
             >
               {link.icon}
               <span>{link.label}</span>

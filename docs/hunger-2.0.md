@@ -10,6 +10,8 @@
 - **Einkaufen:** Schalter an den Zutaten. Abhaken, was da ist; der Rest geht zeilenweise in die Zwischenablage. Zwischenüberschriften werden nicht kopiert, Haken nicht gespeichert.
 - **Portionsrechner:** rechnet beim Anzeigen um, gespeichert wird nichts. Steht „Für 4 Brötchen:“ in der ersten Zutatenzeile, erscheint ein Zähler, sonst feste Faktoren. Eine angetippte Menge lässt sich eingeben, der Rest passt sich an. Unklare Mengen bleiben stehen und werden markiert. Zeiten und Mengen im Zubereitungstext werden nicht umgerechnet.
 - **Kochmodus:** `?kochen` über dem Rezept, Schritte zum Abhaken, Display bleibt an (Wake Lock).
+- **Kochen-Knopf:** am Handy schwebend unten rechts, am Rechner im Kopfbild. Verworfen: neben „Zubereitung“ (klebte auf der Trennlinie und war erst nach allen Zutaten erreichbar).
+- **Übergänge:** nur, wo sie etwas erklären. Das Foto der Kachel wächst zum Kopfbild und zurück (View Transitions, dafür `createHashRouter`), umgerechnete Mengen leuchten kurz auf, der nächste Schritt rückt beim Kochen nach oben. Bei „Bewegung reduzieren“ am Gerät entfallen die Bewegungen.
 - **Suche:** Titel und Zutaten, Titel zuerst.
 - **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
 - **Dunkelmodus:** folgt automatisch der Einstellung des Geräts, alle Farben stehen oben in `App.css`.

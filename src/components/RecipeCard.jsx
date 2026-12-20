@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useViewTransitionState } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import FavoriteButton from './FavoriteButton'
 
@@ -6,13 +6,15 @@ const placeholder = `${import.meta.env.BASE_URL}placeholder.webp`
 
 // hits: Zutaten, wegen denen das Rezept in der Suche auftaucht
 function RecipeCard({ recipe, hits = [] }) {
+  // Beim Öffnen und Zurückgehen wächst das Foto der Kachel zum Kopfbild des Rezepts.
+  const moving = useViewTransitionState(`/rezept/${recipe.slug}`)
   return (
     <div className="recipe-card-wrapper">
       <div className="recipe-card-favorite">
         <FavoriteButton recipeId={recipe.id} />
       </div>
-      <Link to={`/rezept/${recipe.slug}`} className="recipe-card">
-        <div className="recipe-card-image">
+      <Link to={`/rezept/${recipe.slug}`} className="recipe-card" viewTransition>
+        <div className="recipe-card-image" style={moving ? { viewTransitionName: 'recipe-photo' } : undefined}>
           <img src={recipe.image_url || placeholder} alt="" loading="lazy" />
         </div>
         <div className="recipe-card-body">

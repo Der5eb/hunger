@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, useRef } from "react";
-import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useParams, useNavigate, useSearchParams, useViewTransitionState } from "react-router-dom";
 import { ArrowLeft, ChefHat, Clock, User, Pencil, Trash2 } from 'lucide-react'
 import { supabase } from "../lib/supabase";
 import { useAuth } from '../context/AuthContext'
@@ -8,6 +8,8 @@ import CookMode from "../components/CookMode";
 import FavoriteButton from "../components/FavoriteButton";
 import Ingredients from "../components/Ingredients";
 import ShareButton from '../components/ShareButton';
+import { DetailSkeleton } from '../components/Skeletons';
+import { useLeave } from '../lib/useLeave';
 
 const HERO_MAX = 340;
 const HERO_MIN = 100;
@@ -29,6 +31,8 @@ function RecipeDetail({ slug }) {
     const { user } = useAuth()
     const { recipes, failed, reload } = useRecipes()
     const navigate = useNavigate()
+    const goBack = useLeave('/')
+    const moving = useViewTransitionState(`/rezept/${slug}`)
     const [deleteConfirm, setDeleteConfirm] = useState(false)
     const [deleteError, setDeleteError] = useState(false)
     const rafRef = useRef(null);
@@ -73,8 +77,10 @@ function RecipeDetail({ slug }) {
                 if (imgRef.current) imgRef.current.style.transform = `scale(${imgScale})`;
 
                 // Titel-Größe
-                const titleSize = 2 - (2 - 1.4) * progress;
                 const titleEl = overlayRef.current?.querySelector('.detail-title');
+                // Dreizeilige Titel (Handy) müssen kleiner werden, um ins geschrumpfte Bild zu passen
+                const isLong = scrollContainer.clientWidth < 600 && titleEl?.textContent.length > 40;
+                const titleSize = 2 - (2 - (isLong ? 1.15 : 1.4)) * progress;
                 if (titleEl) titleEl.style.fontSize = `${titleSize}rem`;
 
                 // Meta/Tags/Buttons ausblenden
@@ -98,7 +104,7 @@ function RecipeDetail({ slug }) {
     }, []);
 
     if (!recipe) {
-        if (!recipes && !failed) return <p className="page-note">Lädt...</p>;
+        if (!recipes && !failed) return <DetailSkeleton />;
         return (
             <p className="page-note">
                 {recipes ? 'Rezept nicht gefunden.' : 'Das Rezept konnte nicht geladen werden. Bitte lade die Seite neu.'}
@@ -115,8 +121,8 @@ function RecipeDetail({ slug }) {
     <div className="page-content">
         <div className="detail-page">
             {/* Sticky-Anker: height:0 klebt oben, beeinflusst Flow nicht */}
-            <div style={{ position: 'sticky', top: 0, height: 0, zIndex: 100 }}>
-                <div ref={heroRef} className="detail-hero" style={{ height: HERO_MAX }}>
+            <div className="detail-anchor">
+                <div ref={heroRef} className="detail-hero" style={{ height: HERO_MAX, viewTransitionName: moving ? 'recipe-photo' : undefined }}>
                     <img
                         ref={imgRef}
                         src={recipe.image_url || placeholder}
@@ -138,9 +144,9 @@ function RecipeDetail({ slug }) {
                             </div>
                         )}
                     </div>
-                    <Link ref={backRef} to="/" className="round-btn detail-back" aria-label="Zu allen Rezepten" title="Zu allen Rezepten">
+                    <button ref={backRef} onClick={goBack} className="round-btn detail-back" aria-label="Zurück" title="Zurück">
                         <ArrowLeft size={20} />
-                    </Link>
+                    </button>
                     <div ref={toolsRef} className="detail-tools">
                         {user && (
                             <Link to={{ search: '?form=bearbeiten' }} className="round-btn" aria-label="Bearbeiten" title="Bearbeiten">
@@ -150,6 +156,10 @@ function RecipeDetail({ slug }) {
                         <FavoriteButton recipeId={recipe.id} />
                         <ShareButton title={recipe.title} />
                     </div>
+                    {/* Am Rechner im Kopfbild, am Handy unten rechts in Daumennähe. Beides bleibt beim Scrollen stehen. */}
+                    {recipe.steps?.length > 0 && (
+                        <Link to={{ search: '?kochen' }} className="cook-btn"><ChefHat size={20} /> Kochen</Link>
+                    )}
                 </div>
             </div>
 
@@ -164,10 +174,7 @@ function RecipeDetail({ slug }) {
                     )}
                     {recipe.steps?.length > 0 && (
                         <div className="detail-section">
-                            <div className="section-head">
-                                <h2>Zubereitung</h2>
-                                <Link to={{ search: '?kochen' }} className="cook-btn"><ChefHat size={18} /> Kochen</Link>
-                            </div>
+                            <h2>Zubereitung</h2>
                             {stepNote}
                             <ol className="steps-list">
                                 {recipe.steps.map((step, i) => (

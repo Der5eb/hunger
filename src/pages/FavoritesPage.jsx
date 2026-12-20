@@ -4,6 +4,7 @@ import { useRecipes } from '../context/RecipesContext'
 import { useScrollMemory } from '../lib/useScrollMemory'
 import ProfileMenu from '../components/ProfileMenu'
 import RecipeCard from '../components/RecipeCard'
+import { CardSkeletons } from '../components/Skeletons'
 
 function FavoritesPage() {
   const { user } = useAuth()
@@ -13,7 +14,17 @@ function FavoritesPage() {
 
   if (!user) return <Navigate to="/login" replace />
   if (!ready) {
-    return <p className="page-note">{failed ? 'Die Favoriten konnten nicht geladen werden. Bitte lade die Seite neu.' : 'Lädt...'}</p>
+    return (
+      <div className="page-content">
+        <div className="page-header">
+          <h1 className="page-title">Favoriten</h1>
+          <ProfileMenu />
+        </div>
+        {failed
+          ? <p className="page-note">Die Favoriten konnten nicht geladen werden. Bitte lade die Seite neu.</p>
+          : <CardSkeletons />}
+      </div>
+    )
   }
 
   const favorites = favoriteIds.map(id => recipes.find(r => r.id === id)).filter(Boolean)
@@ -29,7 +40,7 @@ function FavoritesPage() {
         <div className="empty-state">
           <p>Noch keine Favoriten gespeichert.</p>
           <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
-            Klick das Herz auf einem Rezept, um es hier zu speichern.
+            Tippe bei einem Rezept auf das Herz, um es hier zu speichern.
           </p>
         </div>
       ) : (

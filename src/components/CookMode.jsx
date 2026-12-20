@@ -41,11 +41,20 @@ function CookMode({ recipe, factor, stepNote, done, setDone }) {
   const leave = useLeave()
   const dialogRef = useRef(null)
   const awake = useWakeLock()
+  const [closing, setClosing] = useState(false)
+  const currentRef = useRef(null)
   const current = recipe.steps.findIndex((_, i) => !done.has(i))
 
   useEffect(() => {
     if (!dialogRef.current.open) dialogRef.current.showModal()
   }, [])
+
+  // Nach dem Abhaken (und beim Weiterkochen) rückt der nächste Schritt nach oben.
+  const lastCurrent = useRef(0)
+  useEffect(() => {
+    if (current > lastCurrent.current) currentRef.current?.scrollIntoView({ block: 'start' })
+    lastCurrent.current = current
+  }, [current])
 
   function toggle(i) {
     const next = new Set(done)
@@ -56,13 +65,15 @@ function CookMode({ recipe, factor, stepNote, done, setDone }) {
   return (
     <dialog
       ref={dialogRef}
-      className="cook"
+      className={`cook ${closing ? 'cook--closing' : ''}`}
       aria-labelledby="cook-title"
-      onCancel={e => { e.preventDefault(); leave() }}
+      onCancel={e => { e.preventDefault(); setClosing(true) }}
+      onClose={leave}
+      onAnimationEnd={e => e.animationName === 'cook-out' && leave()}
     >
       <header className="sheet-header">
         <h1 id="cook-title">{recipe.title}</h1>
-        <button className="round-btn" onClick={leave} aria-label="Kochmodus beenden"><X size={20} /></button>
+        <button className="round-btn" onClick={() => setClosing(true)} aria-label="Kochmodus beenden"><X size={20} /></button>
       </header>
       <div className="cook-body">
         <p className="cook-status" role="status">
@@ -82,7 +93,7 @@ function CookMode({ recipe, factor, stepNote, done, setDone }) {
         {stepNote}
         <ol className="cook-steps">
           {recipe.steps.map((step, i) => (
-            <li key={i} className={i === current ? 'cook-step--current' : undefined}>
+            <li key={i} ref={i === current ? currentRef : undefined} className={i === current ? 'cook-step--current' : undefined}>
               <label>
                 <input type="checkbox" checked={done.has(i)} onChange={() => toggle(i)} />
                 <span>{step}</span>
@@ -90,7 +101,7 @@ function CookMode({ recipe, factor, stepNote, done, setDone }) {
             </li>
           ))}
         </ol>
-        {current === -1 && <p className="cook-finished">Fertig. Guten Appetit!</p>}
+        {current === -1 && <p className="cook-finished" role="status">Fertig. Guten Appetit!</p>}
       </div>
     </dialog>
   )

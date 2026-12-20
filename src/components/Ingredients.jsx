@@ -9,6 +9,7 @@ function Ingredients({ items, factor, setFactor }) {
   const [checked, setChecked] = useState(new Set()) // was schon zu Hause ist
   const [status, setStatus] = useState(null) // 'kopiert' | 'fehler'
   const [editing, setEditing] = useState(null) // Zeile, deren Menge gerade eingegeben wird
+  const [recalculated, setRecalculated] = useState(false) // neue Mengen kurz hervorheben
 
   const lines = items.map(item => scaleLine(item, factor))
   const text = shoppingText(lines.map(line => line.text), checked)
@@ -16,11 +17,13 @@ function Ingredients({ items, factor, setFactor }) {
 
   function changeFactor(next) {
     setFactor(next)
+    setRecalculated(true)
     setStatus(null)
   }
 
   function toggleShopping() {
     setShopping(prev => !prev)
+    setRecalculated(false)
     setChecked(new Set())
     setStatus(null)
     setEditing(null)
@@ -88,7 +91,7 @@ function Ingredients({ items, factor, setFactor }) {
       )
     }
 
-    return <>{before}<button className="amount" onClick={() => setEditing(i)} title="Menge anpassen">{amount}</button>{rest}</>
+    return <>{before}<button key={amount} className={`amount ${recalculated ? 'amount--new' : ''}`} onClick={() => setEditing(i)} title="Menge anpassen">{amount}</button>{rest}</>
   }
 
   return (
@@ -112,7 +115,7 @@ function Ingredients({ items, factor, setFactor }) {
         <p className="ingredients-hint">Gelb markierte Mengen ließen sich nicht sicher umrechnen. Dahinter steht, wie oft du sie brauchst.</p>
       )}
       {shopping && (
-        <>
+        <div className="ingredients-shopping">
           <button className="form-submit ingredients-copy" onClick={copy} disabled={count === 0}>
             {status === 'kopiert' ? <Check size={18} /> : <Copy size={18} />}
             {status === 'kopiert' ? 'Kopiert'
@@ -124,7 +127,7 @@ function Ingredients({ items, factor, setFactor }) {
               ? 'Kopieren hat nicht geklappt. Bitte noch einmal versuchen.'
               : 'Hak ab, was du schon da hast. Kopiert wird nur der Rest.'}
           </p>
-        </>
+        </div>
       )}
     </div>
   )

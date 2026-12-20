@@ -6,11 +6,15 @@ function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
-  async function handleLogin() {
+  async function handleLogin(e) {
+    e.preventDefault()
     setError(null)
+    setLoading(true)
     const { error } = await supabase.auth.signInWithPassword({ email, password })
+    setLoading(false)
     if (error) {
       setError('Login fehlgeschlagen. Bitte prüfe deine Zugangsdaten.')
     } else {
@@ -20,14 +24,17 @@ function LoginPage() {
 
   return (
     <div className="login-page">
-      <div className="login-card">
+      <form className="login-card" onSubmit={handleLogin}>
         <h1 className="login-title">Willkommen zurück.</h1>
-        <p className="login-subtitle">Meld dich an um Rezepte zu verwalten.</p>
+        <p className="login-subtitle">Meld dich an, um Rezepte zu verwalten.</p>
 
         <div className="form-group">
-          <label>E-Mail</label>
+          <label htmlFor="login-email">E-Mail</label>
           <input
+            id="login-email"
             type="email"
+            autoComplete="username"
+            required
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="du@example.com"
@@ -35,22 +42,23 @@ function LoginPage() {
         </div>
 
         <div className="form-group">
-          <label>Passwort</label>
+          <label htmlFor="login-password">Passwort</label>
           <input
+            id="login-password"
             type="password"
+            autoComplete="current-password"
+            required
             value={password}
             onChange={e => setPassword(e.target.value)}
-            placeholder="••••••••"
-            onKeyDown={e => e.key === 'Enter' && handleLogin()}
           />
         </div>
 
-        {error && <p className="login-error">{error}</p>}
+        {error && <p className="login-error" role="alert">{error}</p>}
 
-        <button className="form-submit" onClick={handleLogin}>
-          Einloggen
+        <button className="form-submit" disabled={loading}>
+          {loading ? 'Meldet an...' : 'Einloggen'}
         </button>
-      </div>
+      </form>
     </div>
   )
 }

@@ -7,10 +7,12 @@ function FavoriteButton({ recipeId }) {
   const { user } = useAuth()
   const { favoriteIds, favoritesReady, toggleFavorite } = useRecipes()
   const [loading, setLoading] = useState(false)
+  const [touched, setTouched] = useState(false)
   const isFavorite = favoriteIds.includes(recipeId)
   const label = isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'
 
   async function handleClick() {
+    setTouched(true)
     setLoading(true)
     await toggleFavorite(recipeId)
     setLoading(false)
@@ -27,7 +29,7 @@ function FavoriteButton({ recipeId }) {
       aria-label={label}
       aria-pressed={isFavorite}
     >
-      <Heart size={20} fill={isFavorite ? '#e05555' : 'none'} color={isFavorite ? '#e05555' : 'currentColor'} />
+      <Heart size={20} className={touched && isFavorite ? 'heart-pop' : undefined} fill={isFavorite ? '#e05555' : 'none'} color={isFavorite ? '#e05555' : 'currentColor'} />
     </button>
   )
 }

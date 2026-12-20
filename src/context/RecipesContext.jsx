@@ -38,14 +38,15 @@ export function RecipesProvider({ children }) {
 
   async function toggleFavorite(recipeId) {
     const remove = favoriteIds.includes(recipeId)
+    const mark = on => setFavorites(prev => ({
+      userId,
+      ids: on ? [recipeId, ...prev.ids.filter(id => id !== recipeId)] : prev.ids.filter(id => id !== recipeId),
+    }))
+    mark(!remove) // sofort zeigen, bei einem Fehler zurücknehmen
     const { error } = remove
       ? await supabase.from('favorites').delete().eq('user_id', userId).eq('recipe_id', recipeId)
       : await supabase.from('favorites').insert({ user_id: userId, recipe_id: recipeId })
-    if (error) return
-    setFavorites(prev => ({
-      userId,
-      ids: remove ? prev.ids.filter(id => id !== recipeId) : [recipeId, ...prev.ids],
-    }))
+    if (error) mark(remove)
   }
 
   return (

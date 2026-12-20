@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import { createHashRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
 import { RecipesProvider } from "./context/RecipesContext";
 import Navigation from "./components/Navigation";
 import RecipeSheet from "./components/RecipeSheet";
@@ -9,27 +9,41 @@ import FavoritesPage from "./pages/FavoritesPage";
 import SetPasswordPage from "./pages/SetPasswordPage";
 import "./App.css";
 
-function App() {
+function Shell() {
   return (
-    <HashRouter>
-      <RecipesProvider>
-        <div className="app-layout">
-          <Navigation />
-          <main className="app-main">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/rezept/:slug" element={<RecipeDetailPage />} />
-              <Route path="/favoriten" element={<FavoritesPage />} />
-              <Route path="/passwort-setzen" element={<SetPasswordPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </main>
-        </div>
-        <RecipeSheet />
-      </RecipesProvider>
-    </HashRouter>
+    <RecipesProvider>
+      <div className="app-layout">
+        <Navigation />
+        <main className="app-main">
+          <Outlet />
+        </main>
+      </div>
+      <RecipeSheet />
+    </RecipesProvider>
   )
+}
+
+// Diese Form des Routers beherrscht Übergänge zwischen Seiten (viewTransition an den Links).
+const router = createHashRouter([{
+  element: <Shell />,
+  children: [
+    { path: "/", element: <HomePage /> },
+    { path: "/login", element: <LoginPage /> },
+    { path: "/rezept/:slug", element: <RecipeDetailPage /> },
+    { path: "/favoriten", element: <FavoritesPage /> },
+    { path: "/passwort-setzen", element: <SetPasswordPage /> },
+    { path: "*", element: <Navigate to="/" replace /> },
+  ],
+}]);
+
+// Beim Zurückwischen animiert das Handy selbst, dann entfällt unser Übergang.
+window.addEventListener("popstate", (e) => {
+  document.documentElement.classList.toggle("native-transition", !!e.hasUAVisualTransition);
+});
+window.addEventListener("click", () => document.documentElement.classList.remove("native-transition"), true);
+
+function App() {
+  return <RouterProvider router={router} />
 }
 
 export default App;

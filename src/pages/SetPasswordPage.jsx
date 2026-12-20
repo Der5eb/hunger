@@ -10,7 +10,8 @@ function SetPasswordPage() {
   const navigate = useNavigate()
 
 
-  async function handleSubmit() {
+  async function handleSubmit(e) {
+  e.preventDefault()
   if (password !== confirmPassword) {
     setError('Passwörter stimmen nicht überein.')
     return
@@ -35,13 +36,15 @@ function SetPasswordPage() {
 
   return (
     <div className="login-page">
-      <div className="login-card">
+      <form className="login-card" onSubmit={handleSubmit}>
         <h1 className="login-title">Passwort setzen</h1>
         <p className="login-subtitle">Wähle ein Passwort für deinen Account.</p>
 
         <div className="form-group">
-          <label>Neues Passwort</label>
+          <label htmlFor="new-password">Neues Passwort</label>
           <input
+            id="new-password"
+            autoComplete="new-password"
             type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
@@ -50,27 +53,26 @@ function SetPasswordPage() {
         </div>
 
         <div className="form-group">
-          <label>Passwort bestätigen</label>
+          <label htmlFor="confirm-password">Passwort bestätigen</label>
           <input
+            id="confirm-password"
+            autoComplete="new-password"
             type="password"
             value={confirmPassword}
             onChange={e => setConfirmPassword(e.target.value)}
             placeholder="Passwort wiederholen"
-            onKeyDown={e => e.key === 'Enter' && handleSubmit()}
           />
         </div>
 
-        {error && <p className="login-error">{error}</p>}
+        {error && <p className="login-error" role="alert">{error}</p>}
 
         <button
           className="form-submit"
-          style={{ width: '100%' }}
-          onClick={handleSubmit}
           disabled={loading || !password}
         >
           {loading ? 'Speichert...' : 'Passwort speichern'}
         </button>
-      </div>
+      </form>
     </div>
   )
 }
