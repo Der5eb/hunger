@@ -1,4 +1,4 @@
-name: Deploy auf GitHub Pages
+name: Veröffentlichen
 
 on:
   push:
@@ -33,6 +33,33 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true
+          retention-days: 7
+
+  # hunger.sebastianmeger.de, sobald die FTP-Zugangsdaten als Secrets hinterlegt sind
+  webspace:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "Noch keine FTP-Zugangsdaten hinterlegt, nichts hochgeladen."
+            exit 0
+          fi
+          bash scripts/webspace.sh
 
   deploy:
     needs: build
