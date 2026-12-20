@@ -4,6 +4,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Home, PlusCircle, Heart, LogIn, LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import ThemeSwitch from './ThemeSwitch'
 
 function Navigation() {
   const { user } = useAuth()
@@ -84,6 +85,7 @@ function Navigation() {
               </Link>
           }
         </div>
+        <ThemeSwitch />
       </nav>
 
       {/* Bottom Nav Mobile, für Gäste gibt es dort nichts auszuwählen */}

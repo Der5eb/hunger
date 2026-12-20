@@ -14,7 +14,7 @@
 - **Übergänge:** nur, wo sie etwas erklären. Das Foto der Kachel wächst zum Kopfbild und zurück (View Transitions, dafür `createHashRouter`), umgerechnete Mengen leuchten kurz auf, der nächste Schritt rückt beim Kochen nach oben. Bei „Bewegung reduzieren“ am Gerät entfallen die Bewegungen.
 - **Suche:** Titel und Zutaten, Titel zuerst.
 - **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
-- **Dunkelmodus:** folgt automatisch der Einstellung des Geräts, alle Farben stehen oben in `App.css`.
+- **Dunkelmodus:** Auswahl Auto, Hell oder Dunkel, gespeichert pro Gerät. Auto folgt der Einstellung des Geräts. Alle Farben stehen oben in `App.css`.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.
 
 ## Betrieb
