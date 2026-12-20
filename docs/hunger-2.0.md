@@ -8,7 +8,7 @@
 - **Zugriff:** Lesen ohne Anmeldung, damit geteilte Links funktionieren. Anlegen, Bearbeiten, Löschen und Favoriten nur mit Anmeldung.
 - **Formkarte:** „Neu“ und „Bearbeiten“ liegen als Karte über der aktuellen Seite (`?form=neu`, `?form=bearbeiten`). Die Zurück-Taste schließt sie.
 - **Einkaufen:** Schalter an den Zutaten. Abhaken, was da ist; der Rest geht zeilenweise in die Zwischenablage. Zwischenüberschriften werden nicht kopiert, Haken nicht gespeichert.
-- **Startseite (Handy):** zwei Rezepte nebeneinander, Filter in einer Zeile, Logout im Profil oben rechts.
+- **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.
 
 ## Umstellung
