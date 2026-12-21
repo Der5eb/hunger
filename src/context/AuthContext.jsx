@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState } from 'react'
-import { supabase, isPasswordRecovery } from '../lib/supabase'
+import { supabase, isPasswordRecovery, recoveryLinkFailed } from '../lib/supabase'
 
 const AuthContext = createContext()
 
@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (isPasswordRecovery && session) window.location.replace('#/passwort-setzen')
+      if ((isPasswordRecovery && session) || recoveryLinkFailed) window.location.replace('#/passwort-setzen')
       setUser(session?.user ?? null)
       setLoading(false)
     })
