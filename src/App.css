@@ -1332,7 +1332,7 @@ input, textarea {
    FORMS (Neu & Edit)
    ============================================ */
 .sheet {
-  width: min(640px, 100%);
+  width: min(860px, 100%);
   max-width: none;
   height: 92vh;
   height: 92dvh;
