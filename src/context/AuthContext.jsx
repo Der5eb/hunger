@@ -9,6 +9,9 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    // Ohne Netz versucht Supabase lange, die Anmeldung zu erneuern. Die Rezepte sollen trotzdem gleich da sein.
+    const timeout = setTimeout(() => setLoading(false), navigator.onLine ? 4000 : 0)
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       if ((isPasswordRecovery && session) || recoveryLinkFailed) window.location.replace('#/passwort-setzen')
       setUser(session?.user ?? null)
@@ -19,7 +22,10 @@ export function AuthProvider({ children }) {
       setUser(session?.user ?? null)
     })
 
-    return () => subscription.unsubscribe()
+    return () => {
+      clearTimeout(timeout)
+      subscription.unsubscribe()
+    }
   }, [])
 
   return (

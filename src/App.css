@@ -1212,6 +1212,11 @@ input, textarea {
   font-weight: 500;
 }
 
+.offline-note {
+  margin: 0 1rem 1rem;
+  color: var(--text-muted);
+}
+
 .switch {
   display: flex;
   align-items: center;

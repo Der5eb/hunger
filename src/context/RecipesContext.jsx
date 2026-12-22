@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { rememberRecipes, savedRecipes } from '../lib/offline'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
 
@@ -10,8 +11,9 @@ export function RecipesProvider({ children }) {
   const { user } = useAuth()
   const { pathname } = useLocation()
   const userId = user?.id
-  const [recipes, setRecipes] = useState(null) // null = noch nicht geladen
-  const [failed, setFailed] = useState(false)
+  const [recipes, setRecipes] = useState(savedRecipes) // null = noch nie geladen
+  const [fresh, setFresh] = useState(false) // false = nur der gemerkte Stand vom letzten Mal
+  const [failed, setFailed] = useState(!navigator.onLine)
   const [favorites, setFavorites] = useState({ userId: null, ids: [] })
   const [drafts, setDrafts] = useState({ userId: null, list: [] })
   const [filter, setFilter] = useState({ search: '', tags: [] })
@@ -20,12 +22,21 @@ export function RecipesProvider({ children }) {
     .from('recipes').select('*').order('created_at', { ascending: false })
     .then(({ data, error }) => {
       setFailed(!!error)
-      if (!error) setRecipes(data)
+      if (!error) {
+        setRecipes(data)
+        setFresh(true)
+        rememberRecipes(data)
+      }
       return !error
     }), [])
 
   // Bei jedem Seitenwechsel im Hintergrund auffrischen, damit Änderungen des anderen ankommen.
   useEffect(() => { reload() }, [pathname, reload])
+
+  useEffect(() => {
+    window.addEventListener('online', reload)
+    return () => window.removeEventListener('online', reload)
+  }, [reload])
 
   // Liefert die eigenen Entwürfe, oder null bei einem Fehler.
   const reloadDrafts = useCallback(() => supabase
@@ -78,7 +89,7 @@ export function RecipesProvider({ children }) {
   return (
     <RecipesContext.Provider
       value={{
-        recipes, failed, reload,
+        recipes, fresh, failed, reload,
         favoriteIds, favoritesReady, toggleFavorite,
         drafts: userId && drafts.userId === userId ? drafts.list : [], reloadDrafts, saveDraft, deleteDraft,
         filter, setFilter,

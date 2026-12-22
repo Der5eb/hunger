@@ -1,11 +1,16 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Share2, Check } from 'lucide-react';
 
+// Nur auf dem Webspace gibt es Links mit Vorschau (teilen.php).
+const HAS_PREVIEW = window.location.hostname === 'hunger.sebastianmeger.de';
+
 export default function ShareButton({ title }) {
+  const { slug } = useParams();
   const [shared, setShared] = useState(false);
 
   const handleShare = async () => {
-    const url = window.location.href;
+    const url = HAS_PREVIEW ? `${window.location.origin}/rezept/${slug}` : window.location.href;
     try {
       if (navigator.share) {
         await navigator.share({ title, url });

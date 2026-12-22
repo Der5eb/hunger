@@ -70,6 +70,8 @@ function HomePage() {
         </div>
       </div>
 
+      {failed && <p className="offline-note" role="status">Keine Verbindung. Du siehst den zuletzt geladenen Stand.</p>}
+
       {!search && activeTags.length === 0 && <DraftList />}
 
       <div className="recipe-grid">

@@ -15,7 +15,8 @@ function RecipeCard({ recipe, hits = [] }) {
       </div>
       <Link to={`/rezept/${recipe.slug}`} className="recipe-card" viewTransition>
         <div className="recipe-card-image" style={moving ? { viewTransitionName: 'recipe-photo' } : undefined}>
-          <img src={recipe.image_url || placeholder} alt="" loading="lazy" />
+          <img src={recipe.image_url || placeholder} alt="" loading="lazy"
+            onError={e => { e.target.onerror = null; e.target.src = placeholder }} />
         </div>
         <div className="recipe-card-body">
           <h2 className="recipe-card-title">{recipe.title}</h2>

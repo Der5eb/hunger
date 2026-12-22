@@ -7,3 +7,10 @@
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
+
+# Geteilte Links mit Vorschau: /rezept/gulasch und das Vorschaubild /rezept/gulasch.jpg
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^rezept/([a-z0-9-]+)\.jpg$ teilen.php?r=$1&bild=1 [L]
+  RewriteRule ^rezept/([a-z0-9-]+)$ teilen.php?r=$1 [L]
+</IfModule>

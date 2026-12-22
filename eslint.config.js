@@ -8,6 +8,7 @@ export default defineConfig([
   globalIgnores(['dist']),
   {
     files: ['**/*.{js,jsx}'],
+    ignores: ['src/server/sw.js'], // wird erst beim Build vollständig
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,

@@ -29,7 +29,7 @@ function RecipeDetail({ slug }) {
     const [factor, setFactor] = useState(1); // Menge im Verhältnis zum Rezept
     const [doneSteps, setDoneSteps] = useState(new Set());
     const { user } = useAuth()
-    const { recipes, failed, reload } = useRecipes()
+    const { recipes, fresh, failed, reload } = useRecipes()
     const navigate = useNavigate()
     const goBack = useLeave('/')
     const moving = useViewTransitionState(`/rezept/${slug}`)
@@ -104,10 +104,10 @@ function RecipeDetail({ slug }) {
     }, []);
 
     if (!recipe) {
-        if (!recipes && !failed) return <DetailSkeleton />;
+        if (!fresh && !failed) return <DetailSkeleton />;
         return (
             <p className="page-note">
-                {recipes ? 'Rezept nicht gefunden.' : 'Das Rezept konnte nicht geladen werden. Bitte lade die Seite neu.'}
+                {fresh ? 'Rezept nicht gefunden.' : 'Das Rezept konnte nicht geladen werden. Bitte lade die Seite neu.'}
                 {' '}<Link to="/">Zu allen Rezepten</Link>
             </p>
         );

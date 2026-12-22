@@ -17,11 +17,12 @@ if echo "$listing" | tr -d '\r' | grep '^d' | grep -vE ' (\.|\.\.|assets|\.well-
   exit 1
 fi
 
-# index.html zuletzt, damit die Seite nie auf Dateien verweist, die noch fehlen.
+# index.html fast zuletzt, damit die Seite nie auf Dateien verweist, die noch fehlen.
+# sw.js danach, damit es sich für das Lesen ohne Netz nur die neue Seite merkt.
 # Alte Dateien in assets/ bleiben liegen: Wer die App gerade offen hat, braucht sie noch.
 args=()
 while IFS= read -r file; do
   args+=(-T "$file" "ftp://$FTP_SERVER/${file#./}")
-done < <(find . -type f ! -name .DS_Store ! -path ./index.html; echo ./index.html)
+done < <(find . -type f ! -name .DS_Store ! -path ./index.html ! -path ./sw.js; echo ./index.html; echo ./sw.js)
 ftp --fail-early --ftp-create-dirs "${args[@]}"
 echo "$((${#args[@]} / 3)) Dateien hochgeladen."

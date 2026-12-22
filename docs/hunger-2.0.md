@@ -11,6 +11,9 @@
 - **Einkaufen:** Schalter an den Zutaten. Abhaken, was da ist; der Rest geht zeilenweise in die Zwischenablage. Zwischenüberschriften werden nicht kopiert, Haken nicht gespeichert.
 - **Portionsrechner:** rechnet beim Anzeigen um, gespeichert wird nichts. Steht „Für 4 Brötchen:“ in der ersten Zutatenzeile, erscheint ein Zähler, sonst feste Faktoren. Eine angetippte Menge lässt sich eingeben, der Rest passt sich an. Unklare Mengen bleiben stehen und werden markiert. Zeiten und Mengen im Zubereitungstext werden nicht umgerechnet.
 - **Kochmodus:** `?kochen` über dem Rezept, Schritte zum Abhaken, Display bleibt an (Wake Lock).
+- **Timer im Kochmodus:** verworfen. Web-Apps laufen im Hintergrund nicht zuverlässig weiter, die Android-Uhr lässt sich aus dem Browser nicht starten, und eine Push-Nachricht überhört man in der Küche leicht. Der Timer des Handys kann es besser.
+- **Offline lesen:** Texte aller Rezepte liegen in localStorage, App und angesehene Fotos merkt sich `src/server/sw.js`. Mit Netz kommt immer der neueste Stand. Bearbeiten geht nur mit Netz.
+- **Teilen:** Links heißen `/rezept/gulasch`. `src/server/teilen.php` liefert Titel und Foto für die Vorschau in WhatsApp & Co. und leitet Menschen in die App weiter. Braucht PHP, deshalb nur auf dem Webspace; auf GitHub Pages wird der normale Link geteilt.
 - **Kochen-Knopf:** am Handy schwebend unten rechts, am Rechner im Kopfbild. Verworfen: neben „Zubereitung“ (klebte auf der Trennlinie und war erst nach allen Zutaten erreichbar).
 - **Übergänge:** nur, wo sie etwas erklären. Das Foto der Kachel wächst zum Kopfbild und zurück (View Transitions, dafür `createHashRouter`), umgerechnete Mengen leuchten kurz auf, der nächste Schritt rückt beim Kochen nach oben. Bei „Bewegung reduzieren“ am Gerät entfallen die Bewegungen.
 - **Suche:** Titel und Zutaten, Titel zuerst.
