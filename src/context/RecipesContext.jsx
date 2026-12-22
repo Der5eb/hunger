@@ -13,6 +13,7 @@ export function RecipesProvider({ children }) {
   const [recipes, setRecipes] = useState(null) // null = noch nicht geladen
   const [failed, setFailed] = useState(false)
   const [favorites, setFavorites] = useState({ userId: null, ids: [] })
+  const [drafts, setDrafts] = useState({ userId: null, list: [] })
   const [filter, setFilter] = useState({ search: '', tags: [] })
 
   const reload = useCallback(() => supabase
@@ -25,6 +26,31 @@ export function RecipesProvider({ children }) {
 
   // Bei jedem Seitenwechsel im Hintergrund auffrischen, damit Änderungen des anderen ankommen.
   useEffect(() => { reload() }, [pathname, reload])
+
+  // Liefert die eigenen Entwürfe, oder null bei einem Fehler.
+  const reloadDrafts = useCallback(() => supabase
+    .from('drafts').select('id, content, updated_at').eq('user_id', userId)
+    .order('updated_at', { ascending: false })
+    .then(({ data, error }) => {
+      if (error) return null
+      setDrafts({ userId, list: data })
+      return data
+    }), [userId])
+
+  useEffect(() => { if (userId) reloadDrafts() }, [pathname, userId, reloadDrafts])
+
+  async function saveDraft(id, content) {
+    const draft = { id, content, updated_at: new Date().toISOString() }
+    const { error } = await supabase.from('drafts').upsert({ ...draft, user_id: userId }).select('id').single()
+    if (!error) setDrafts(prev => ({ userId, list: [draft, ...prev.list.filter(d => d.id !== id)] }))
+    return !error
+  }
+
+  async function deleteDraft(id) {
+    const { error } = await supabase.from('drafts').delete().eq('id', id)
+    if (!error) setDrafts(prev => ({ ...prev, list: prev.list.filter(d => d.id !== id) }))
+    return !error
+  }
 
   useEffect(() => {
     if (!userId) return
@@ -51,7 +77,12 @@ export function RecipesProvider({ children }) {
 
   return (
     <RecipesContext.Provider
-      value={{ recipes, failed, reload, favoriteIds, favoritesReady, toggleFavorite, filter, setFilter }}
+      value={{
+        recipes, failed, reload,
+        favoriteIds, favoritesReady, toggleFavorite,
+        drafts: userId && drafts.userId === userId ? drafts.list : [], reloadDrafts, saveDraft, deleteDraft,
+        filter, setFilter,
+      }}
     >
       {children}
     </RecipesContext.Provider>

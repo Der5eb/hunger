@@ -1,6 +1,7 @@
 import { useRecipes } from "../context/RecipesContext";
 import { useScrollMemory } from "../lib/useScrollMemory";
 import { searchRecipes } from "../lib/recipe";
+import DraftList from "../components/DraftList";
 import ProfileMenu from "../components/ProfileMenu";
 import RecipeCard from "../components/RecipeCard";
 import { CardSkeletons } from "../components/Skeletons";
@@ -68,6 +69,8 @@ function HomePage() {
           ))}
         </div>
       </div>
+
+      {!search && activeTags.length === 0 && <DraftList />}
 
       <div className="recipe-grid">
         {filtered.map(({ recipe, hits }) => <RecipeCard key={recipe.id} recipe={recipe} hits={hits} />)}

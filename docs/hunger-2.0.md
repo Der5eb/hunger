@@ -4,9 +4,10 @@
 
 ## Entscheidungen
 - **Hosting:** GitHub Pages per Actions. Relative Pfade (`base: './'`) und Adressen mit `#`, dadurch läuft derselbe Build unter `/hunger/` und an der Wurzel einer Subdomain. Verworfen: `404.html`-Trick (liefert Status 404), Neubau in TypeScript/Tailwind (viel Arbeit ohne sichtbaren Nutzen).
-- **Datenbank:** unverändert. Kein neues Schema, keine neuen Zugriffsregeln.
+- **Datenbank:** Rezepte und Favoriten unverändert. Neu ist nur die Tabelle `drafts` für Entwürfe (`docs/entwuerfe.sql`), jeder sieht nur die eigenen.
 - **Zugriff:** Lesen ohne Anmeldung, damit geteilte Links funktionieren. Anlegen, Bearbeiten, Löschen und Favoriten nur mit Anmeldung.
 - **Formkarte:** „Neu“ und „Bearbeiten“ liegen als Karte über der aktuellen Seite (`?form=neu`, `?form=bearbeiten`). Die Zurück-Taste schließt sie.
+- **Entwürfe:** Ein neues Rezept speichert sich beim Tippen, beim Schließen und beim Wechsel in eine andere App selbst als Entwurf im Konto. Entwürfe stehen auf der Startseite über den Rezepten und verschwinden, sobald das Rezept gespeichert ist. Klappt das Speichern nicht, fragt die Karte vor dem Schließen nach. Beim Bearbeiten vorhandener Rezepte gibt es keinen Entwurf, nur die Rückfrage. Verworfen: Speichern nur auf dem Gerät (kein Wechsel zwischen Handy und Rechner, Safari löscht solche Daten nach einer Weile).
 - **Einkaufen:** Schalter an den Zutaten. Abhaken, was da ist; der Rest geht zeilenweise in die Zwischenablage. Zwischenüberschriften werden nicht kopiert, Haken nicht gespeichert.
 - **Portionsrechner:** rechnet beim Anzeigen um, gespeichert wird nichts. Steht „Für 4 Brötchen:“ in der ersten Zutatenzeile, erscheint ein Zähler, sonst feste Faktoren. Eine angetippte Menge lässt sich eingeben, der Rest passt sich an. Unklare Mengen bleiben stehen und werden markiert. Zeiten und Mengen im Zubereitungstext werden nicht umgerechnet.
 - **Kochmodus:** `?kochen` über dem Rezept, Schritte zum Abhaken, Display bleibt an (Wake Lock).

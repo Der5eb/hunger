@@ -1,44 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Camera, Images } from 'lucide-react'
-import imageCompression from 'browser-image-compression'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
+import { uploadImage } from '../lib/image'
 import { toLines, uniqueSlug } from '../lib/recipe'
 
-// Das Foto wird verkleinert und neu gezeichnet. Dabei fällt auch die HDR-Schicht von Handyfotos weg.
-async function uploadImage(file) {
-  const compressed = await imageCompression(file, {
-    maxSizeMB: 0.5,
-    maxWidthOrHeight: 1200,
-    fileType: 'image/webp',
-    useWebWorker: true,
-  })
-  const fileName = `${Date.now()}.webp`
-  const bucket = supabase.storage.from('recipe-images')
-  const { error } = await bucket.upload(fileName, compressed)
-  if (error) throw error
-  return bucket.getPublicUrl(fileName).data.publicUrl
-}
-
 // Ohne recipe wird ein neues Rezept angelegt, sonst das vorhandene geändert.
-function RecipeForm({ recipe, onDirty, onSaved }) {
+// draft ist der Inhalt eines Entwurfs. onChange bekommt den Inhalt des Formulars.
+function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   const { user } = useAuth()
   const { recipes } = useRecipes()
 
   const [values, setValues] = useState(() => ({
-    title: recipe?.title ?? '',
-    duration: recipe?.duration ?? '',
-    ingredients: (recipe?.ingredients ?? []).join('\n'),
-    steps: (recipe?.steps ?? []).join('\n'),
+    title: recipe?.title ?? draft?.title ?? '',
+    duration: recipe?.duration ?? draft?.duration ?? '',
+    ingredients: recipe?.ingredients?.join('\n') ?? draft?.ingredients ?? '',
+    steps: recipe?.steps?.join('\n') ?? draft?.steps ?? '',
   }))
-  const [tags, setTags] = useState(recipe?.tags ?? [])
+  const [tags, setTags] = useState(recipe?.tags ?? draft?.tags ?? [])
   const [newTag, setNewTag] = useState('')
   const [showNewTag, setShowNewTag] = useState(false)
   const [imageFile, setImageFile] = useState(null)
-  const [imagePreview, setImagePreview] = useState(recipe?.image_url ?? null)
+  const [imagePreview, setImagePreview] = useState(recipe?.image_url ?? draft?.image_url ?? null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
+
+  const draftImage = draft?.image_url ?? null
+  useEffect(() => {
+    onChange({ ...values, tags, image_url: draftImage, imageFile })
+  }, [values, tags, draftImage, imageFile, onChange])
 
   const allTags = [...new Set([...recipes.flatMap(r => r.tags ?? []), ...tags])].sort()
 
@@ -99,7 +90,7 @@ function RecipeForm({ recipe, onDirty, onSaved }) {
       ? supabase.from('recipes').update(row).eq('id', recipe.id)
       : supabase.from('recipes').insert({
           ...row,
-          image_url: row.image_url ?? null,
+          image_url: row.image_url ?? draftImage,
           author: user.user_metadata?.display_name || user.email,
           slug: uniqueSlug(row.title, recipes.map(r => r.slug)),
         })
