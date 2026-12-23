@@ -2,6 +2,7 @@ import { createHashRouter, RouterProvider, Outlet, Navigate } from "react-router
 import { RecipesProvider } from "./context/RecipesContext";
 import Navigation from "./components/Navigation";
 import RecipeSheet from "./components/RecipeSheet";
+import Toast from "./components/Toast";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RecipeDetailPage from "./pages/RecipeDetailPage";
@@ -19,6 +20,7 @@ function Shell() {
         </main>
       </div>
       <RecipeSheet />
+      <Toast />
     </RecipesProvider>
   )
 }

@@ -25,6 +25,7 @@
   --glass: rgba(250,248,244,0.68);
   --glass-line: rgba(26,26,26,0.1);
   --glass-btn: rgba(255,255,255,0.75);
+  --toast: #26231e;
   --radius: 12px;
   --shadow: 0 2px 12px rgba(0,0,0,0.08);
   --sidebar-width: 250px;
@@ -52,6 +53,7 @@
   --glass: rgba(24,27,32,0.74);
   --glass-line: rgba(255,255,255,0.12);
   --glass-btn: rgba(24,27,32,0.7);
+  --toast: #353b45;
   --shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
 
@@ -305,19 +307,20 @@ input, textarea {
 
 .bottom-nav-link {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
   color: var(--text);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: min(0.8rem, 4.2vw); /* bei großer Schrift passt sonst „Favoriten“ nicht hinein */
   font-family: inherit;
   background: none;
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
-  padding: 0.7rem 1rem 0.5rem 1rem;
+  padding: 0.7rem 0.25rem 0.5rem;
   font-weight: 500;
   transition: color 0.15s;
 }
@@ -894,7 +897,7 @@ input, textarea {
   text-wrap: balance;
   position: sticky; /* hält den Titel sichtbar, wenn das Bild schrumpft */
   top: 1.5rem;
-  font-size: 2rem;
+  font-size: min(2rem, var(--title-max, 11vw));
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -908,7 +911,8 @@ input, textarea {
 .detail-meta {
   text-align: left;
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
   color: rgba(255,255,255,0.85);
   font-size: 0.95rem;
   margin-bottom: 0.75rem;
@@ -959,6 +963,9 @@ input, textarea {
   flex-direction: column;
 }
 
+.ingredient-list li,
+.steps-list li { overflow-wrap: anywhere; }
+
 .ingredient-list li {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
@@ -969,7 +976,8 @@ input, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   margin-bottom: 1rem;
   border-bottom: 2px solid var(--gold);
 }
@@ -1012,14 +1020,16 @@ input, textarea {
 .portion .tag-option {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.25rem;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 0.55rem;
 }
 
 .portion-step {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1043,6 +1053,7 @@ input, textarea {
 }
 
 .amount {
+  position: relative;
   font: inherit;
   color: inherit;
   background: none;
@@ -1052,6 +1063,17 @@ input, textarea {
   padding: 0.35rem 0.1rem;
   margin: -0.35rem 0;
   cursor: pointer;
+}
+
+/* Die Zahl ist schmal, die Tippfläche nicht. 40px hoch wie eine Zeile, damit sich nichts überlappt. */
+.amount::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 48px);
+  height: 40px;
+  transform: translate(-50%, -50%);
 }
 
 /* Zeigt nach dem Umrechnen kurz, welche Mengen neu sind */
@@ -1374,7 +1396,7 @@ input, textarea {
 @media (prefers-reduced-motion: reduce) {
   .sheet, .sheet--closing, .sheet::backdrop, .sheet--closing::backdrop,
   .cook[open], .cook[open].cook--closing,
-  .profile-menu, .ingredients-shopping, .heart-pop {
+  .profile-menu, .ingredients-shopping, .heart-pop, .toast {
     animation-duration: 1ms;
   }
 }
@@ -1472,6 +1494,7 @@ input, textarea {
 
 .image-upload-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
@@ -1493,6 +1516,11 @@ input, textarea {
 .upload-btn:hover {
   border-color: var(--gold);
   color: var(--text);
+}
+
+.image-preview + .upload-btn {
+  align-self: flex-start;
+  margin-top: 0.75rem;
 }
 
 .image-preview {
@@ -1670,6 +1698,55 @@ a.form-submit {
 }
 
 /* ============================================
+   MELDUNG
+   ============================================ */
+.toast-area {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  z-index: 110;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  max-width: 32rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border-radius: var(--radius);
+  background: var(--toast);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  pointer-events: auto;
+  animation: fade-up 0.2s var(--ease-out);
+}
+
+.toast span {
+  padding: 0.6rem 0.65rem 0.6rem 0;
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ============================================
    HANDY
    ============================================ */
 @media (max-width: 768px) {
@@ -1729,6 +1806,30 @@ a.form-submit {
   }
 
   .detail-content { padding: 1.5rem 1.25rem 5rem; }
+
+  body:has(.bottom-nav) .toast-area { bottom: calc(var(--bottomnav-height) + 1.25rem); }
+  body:has(.cook-btn) .toast-area { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body:has(.bottom-nav):has(.cook-btn) .toast-area { bottom: calc(var(--bottomnav-height) + 5rem); }
+}
+
+/* Große Schrift oder Zoom im Browser: wenig Platz im Kopfbild. em richtet sich nach der Schrift des Geräts. */
+@media (max-width: 19.9em) {
+  .detail-hero { --title-max: max(8vw, 20px); }
+  .detail-hero-overlay { padding: 12px 1rem; }
+  .detail-hero-overlay .recipe-card-tags { display: none; }
+  .detail-title {
+    top: 0.5rem;
+    -webkit-line-clamp: 2;
+  }
+  .detail-meta {
+    font-size: min(0.95rem, max(5vw, 14px));
+    line-height: 1.35;
+    margin: 0;
+  }
+}
+
+@media (max-width: 240px) {
+  .detail-tools { flex-direction: column; }
 }
 
 :focus-visible {

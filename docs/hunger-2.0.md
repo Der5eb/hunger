@@ -18,6 +18,9 @@
 - **Übergänge:** nur, wo sie etwas erklären. Das Foto der Kachel wächst zum Kopfbild und zurück (View Transitions, dafür `createHashRouter`), umgerechnete Mengen leuchten kurz auf, der nächste Schritt rückt beim Kochen nach oben. Bei „Bewegung reduzieren“ am Gerät entfallen die Bewegungen.
 - **Suche:** Titel, Tags und Zutaten, in dieser Reihenfolge. Versteht Umlaute, Mehrzahl und andere Namen (Huhn/Hähnchen, Nudeln/Spaghetti; Liste `OTHER_NAMES` in `src/lib/recipe.js`). Tippfehler zählen nur, wenn es keinen genauen Treffer gibt.
 - **Eingefügte Listen:** Aufzählungszeichen und Schrittnummern fallen beim Speichern weg.
+- **Löschen mit „Rückgängig“:** Das Rezept verschwindet sofort aus der Ansicht, in der Datenbank wird es erst nach zehn Sekunden oder beim Wechsel in eine andere App gelöscht. Wird die Seite vorher neu geladen, kann es stehen bleiben, das ist die sichere Seite. Meldungen laufen über `showToast` in `src/lib/toast.js`.
+- **Foto entfernen:** leert nur das Feld am Rezept. Die Bilddatei bleibt im Speicher, wie beim Austauschen auch.
+- **Große Schrift:** Die Grundschrift steht in Prozent, damit die Einstellung des Browsers gilt. Unter 19,9em Breite zeigt das Kopfbild keine Tags und einen kleineren Titel.
 - **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
 - **Dunkelmodus:** Auswahl Auto, Hell oder Dunkel, gespeichert pro Gerät. Auto folgt der Einstellung des Geräts. Alle Farben stehen oben in `App.css`.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.

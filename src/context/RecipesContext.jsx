@@ -1,8 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { rememberRecipes, savedRecipes } from '../lib/offline'
 import { supabase } from '../lib/supabase'
+import { showToast } from '../lib/toast'
 import { useAuth } from './AuthContext'
 
 const RecipesContext = createContext()
@@ -11,8 +12,9 @@ export function RecipesProvider({ children }) {
   const { user } = useAuth()
   const { pathname } = useLocation()
   const userId = user?.id
-  const [recipes, setRecipes] = useState(savedRecipes) // null = noch nie geladen
+  const [allRecipes, setRecipes] = useState(savedRecipes) // null = noch nie geladen
   const [fresh, setFresh] = useState(false) // false = nur der gemerkte Stand vom letzten Mal
+  const [removed, setRemoved] = useState([]) // gelöscht, aber noch rückgängig zu machen
   const [failed, setFailed] = useState(!navigator.onLine)
   const [favorites, setFavorites] = useState({ userId: null, ids: [] })
   const [drafts, setDrafts] = useState({ userId: null, list: [] })
@@ -83,13 +85,34 @@ export function RecipesProvider({ children }) {
     const { error } = remove
       ? await supabase.from('favorites').delete().eq('user_id', userId).eq('recipe_id', recipeId)
       : await supabase.from('favorites').insert({ user_id: userId, recipe_id: recipeId })
-    if (error) mark(remove)
+    if (error) {
+      mark(remove)
+      showToast({ text: 'Der Favorit konnte nicht gespeichert werden. Bitte noch einmal versuchen.' })
+    }
   }
+
+  // Verschwindet sofort aus der Ansicht. In der Datenbank gelöscht wird erst, wenn „Rückgängig“ weg ist.
+  function deleteRecipe({ id, title }) {
+    const show = () => setRemoved(prev => prev.filter(other => other !== id))
+    setRemoved(prev => [...prev, id])
+    showToast({
+      text: `„${title}“ gelöscht`,
+      action: { label: 'Rückgängig', run: show },
+      async onClose() {
+        // single() meldet auch den Fall, dass ohne gültige Anmeldung nichts gelöscht wurde.
+        const { error } = await supabase.from('recipes').delete().eq('id', id).select('id').single()
+        if (error) showToast({ text: `„${title}“ konnte nicht gelöscht werden. Bitte noch einmal versuchen.` })
+        if (error || await reload()) show()
+      },
+    })
+  }
+
+  const recipes = useMemo(() => allRecipes?.filter(r => !removed.includes(r.id)) ?? null, [allRecipes, removed])
 
   return (
     <RecipesContext.Provider
       value={{
-        recipes, fresh, failed, reload,
+        recipes, fresh, failed, reload, deleteRecipe,
         favoriteIds, favoritesReady, toggleFavorite,
         drafts: userId && drafts.userId === userId ? drafts.list : [], reloadDrafts, saveDraft, deleteDraft,
         filter, setFilter,

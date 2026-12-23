@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Camera, Images } from 'lucide-react'
+import { Camera, Images, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
@@ -21,15 +21,15 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   const [tags, setTags] = useState(recipe?.tags ?? draft?.tags ?? [])
   const [newTag, setNewTag] = useState('')
   const [showNewTag, setShowNewTag] = useState(false)
+  const [savedImage, setSavedImage] = useState(recipe?.image_url || draft?.image_url || null)
   const [imageFile, setImageFile] = useState(null)
-  const [imagePreview, setImagePreview] = useState(recipe?.image_url ?? draft?.image_url ?? null)
+  const [imagePreview, setImagePreview] = useState(savedImage)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
 
-  const draftImage = draft?.image_url ?? null
   useEffect(() => {
-    onChange({ ...values, tags, image_url: draftImage, imageFile })
-  }, [values, tags, draftImage, imageFile, onChange])
+    onChange({ ...values, tags, image_url: savedImage, imageFile })
+  }, [values, tags, savedImage, imageFile, onChange])
 
   const allTags = [...new Set([...recipes.flatMap(r => r.tags ?? []), ...tags])].sort()
 
@@ -61,6 +61,14 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
     onDirty()
     setImageFile(file)
     setImagePreview(URL.createObjectURL(file))
+    e.target.value = '' // damit sich dasselbe Foto nach dem Entfernen wieder wählen lässt
+  }
+
+  function removeImage() {
+    onDirty()
+    setSavedImage(null)
+    setImageFile(null)
+    setImagePreview(null)
   }
 
   async function handleSubmit() {
@@ -73,6 +81,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
       tags,
       ingredients: toLines(values.ingredients),
       steps: stepLines(values.steps),
+      image_url: savedImage,
     }
 
     if (imageFile) {
@@ -90,7 +99,6 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
       ? supabase.from('recipes').update(row).eq('id', recipe.id)
       : supabase.from('recipes').insert({
           ...row,
-          image_url: row.image_url ?? draftImage,
           author: user.user_metadata?.display_name || user.email,
           slug: uniqueSlug(row.title, recipes.map(r => r.slug)),
         })
@@ -165,7 +173,12 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
               <input type="file" accept="image/*" onChange={handleImageChange} hidden />
             </label>
           </div>
-          {imagePreview && <img src={imagePreview} alt="Vorschau" className="image-preview" />}
+          {imagePreview && (
+            <>
+              <img src={imagePreview} alt="Vorschau" className="image-preview" />
+              <button type="button" className="upload-btn" onClick={removeImage}><Trash2 size={18} /> Foto entfernen</button>
+            </>
+          )}
         </div>
 
         <div className="form-group">

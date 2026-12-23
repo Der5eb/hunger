@@ -1,6 +1,6 @@
 /* Grundwerte. Farben und alles Weitere stehen in App.css. */
 :root {
-  font: 18px/145% system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 112.5%/145% system-ui, 'Segoe UI', Roboto, sans-serif;
   letter-spacing: 0.18px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -8,7 +8,7 @@
   -moz-osx-font-smoothing: grayscale;
 
   @media (max-width: 1024px) {
-    font-size: 16px;
+    font-size: 100%;
   }
 }
 

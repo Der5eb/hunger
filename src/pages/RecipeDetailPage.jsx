@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import { Link, useParams, useNavigate, useSearchParams, useViewTransitionState } from "react-router-dom";
 import { ArrowLeft, ChefHat, Clock, User, Pencil, Trash2 } from 'lucide-react'
-import { supabase } from "../lib/supabase";
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
 import CookMode from "../components/CookMode";
@@ -29,12 +28,11 @@ function RecipeDetail({ slug }) {
     const cooking = useSearchParams()[0].has('kochen');
     const [{ factor, done }, setCooking] = useState(() => loadCooking(slug)); // factor: Menge im Verhältnis zum Rezept
     const { user } = useAuth()
-    const { recipes, fresh, failed, reload } = useRecipes()
+    const { recipes, fresh, failed, deleteRecipe } = useRecipes()
     const navigate = useNavigate()
     const goBack = useLeave('/')
     const moving = useViewTransitionState(`/rezept/${slug}`)
     const [deleteConfirm, setDeleteConfirm] = useState(false)
-    const [deleteError, setDeleteError] = useState(false)
     const rafRef = useRef(null);
     const heroRef = useRef(null);
     const imgRef = useRef(null);
@@ -53,11 +51,8 @@ function RecipeDetail({ slug }) {
     }
     const setFactor = next => updateCooking({ factor: next });
 
-    async function handleDelete() {
-        // single() meldet auch den Fall, dass ohne gültige Anmeldung nichts gelöscht wurde.
-        const { error } = await supabase.from('recipes').delete().eq('id', recipe.id).select('id').single()
-        if (error) return setDeleteError(true)
-        await reload()
+    function handleDelete() {
+        deleteRecipe(recipe)
         navigate('/', { replace: true })
     }
 
@@ -88,7 +83,7 @@ function RecipeDetail({ slug }) {
                 // Dreizeilige Titel (Handy) müssen kleiner werden, um ins geschrumpfte Bild zu passen
                 const isLong = scrollContainer.clientWidth < 600 && titleEl?.textContent.length > 40;
                 const titleSize = 2 - (2 - (isLong ? 1.15 : 1.4)) * progress;
-                if (titleEl) titleEl.style.fontSize = `${titleSize}rem`;
+                if (titleEl) titleEl.style.fontSize = `min(${titleSize}rem, var(--title-max, 11vw))`;
 
                 // Meta/Tags/Buttons ausblenden
                 const metaOpacity = Math.max(0, 1 - progress * 2);
@@ -195,11 +190,9 @@ function RecipeDetail({ slug }) {
                     <div className="detail-actions">
                         {deleteConfirm ? (
                             <div className="delete-confirm">
-                                <span>{deleteError ? 'Löschen hat nicht geklappt.' : 'Wirklich löschen?'}</span>
-                                <button className="btn btn--danger" onClick={handleDelete}>
-                                    {deleteError ? 'Noch einmal' : 'Ja, löschen'}
-                                </button>
-                                <button className="btn btn--muted" onClick={() => { setDeleteConfirm(false); setDeleteError(false) }}>Abbrechen</button>
+                                <span>Wirklich löschen?</span>
+                                <button className="btn btn--danger" onClick={handleDelete}>Ja, löschen</button>
+                                <button className="btn btn--muted" onClick={() => setDeleteConfirm(false)}>Abbrechen</button>
                             </div>
                         ) : (
                             <button className="btn btn--muted" onClick={() => setDeleteConfirm(true)}>
