@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { usePageTitle } from '../lib/focus'
 import { supabase } from '../lib/supabase'
 
 function LoginPage() {
@@ -8,6 +9,7 @@ function LoginPage() {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  usePageTitle('Login')
 
   async function handleLogin(e) {
     e.preventDefault()

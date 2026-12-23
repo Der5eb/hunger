@@ -8,9 +8,11 @@ import LoginPage from "./pages/LoginPage";
 import RecipeDetailPage from "./pages/RecipeDetailPage";
 import FavoritesPage from "./pages/FavoritesPage";
 import SetPasswordPage from "./pages/SetPasswordPage";
+import { useFocusOnNavigation } from "./lib/focus";
 import "./App.css";
 
 function Shell() {
+  useFocusOnNavigation()
   return (
     <RecipesProvider>
       <div className="app-layout">

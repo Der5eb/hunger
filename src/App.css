@@ -1465,6 +1465,12 @@ input, textarea {
   margin-bottom: 1.5rem;
 }
 
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0 1rem;
+}
+
 .form-group label,
 .form-label {
   font-size: 0.9rem;
@@ -1831,6 +1837,10 @@ a.form-submit {
 @media (max-width: 240px) {
   .detail-tools { flex-direction: column; }
 }
+
+/* Ziel nach einem Seitenwechsel, kein Bedienelement */
+h1:focus,
+.app-main:focus { outline: none; }
 
 :focus-visible {
   outline: 2px solid var(--accent);

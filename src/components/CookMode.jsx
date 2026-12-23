@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { isHeading } from '../lib/recipe'
 import { scaleLine } from '../lib/amounts'
+import { useModal } from '../lib/focus'
 import { useLeave } from '../lib/useLeave'
 
 // Hält das Display an, solange der Kochmodus offen ist.
@@ -45,9 +46,7 @@ function CookMode({ recipe, factor, stepNote, done, setDone }) {
   const currentRef = useRef(null)
   const current = recipe.steps.findIndex((_, i) => !done.has(i))
 
-  useEffect(() => {
-    if (!dialogRef.current.open) dialogRef.current.showModal()
-  }, [])
+  useModal(dialogRef)
 
   // Nach dem Abhaken (und beim Weiterkochen) rückt der nächste Schritt nach oben.
   const lastCurrent = useRef(0)

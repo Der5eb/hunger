@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { amountOf, formatFactor, parseNumber, scaleLine, yieldOf } from './amounts.js'
+import { amountOf, formatFactor, parseNumber, scaleLine, withYield, yieldOf } from './amounts.js'
 
 const scale = (line, factor) => scaleLine(line, factor).text
 
@@ -44,8 +44,8 @@ test('Unklare Mengen bleiben stehen und bekommen den Faktor dazu', () => {
 })
 
 test('Portionsangaben werden erkannt und mitgerechnet', () => {
-  assert.deepEqual(yieldOf(['Für 4 Brötchen:', '250 g Mehl']), { count: 4, label: 'Brötchen' })
-  assert.deepEqual(yieldOf(['(für 3 Portionen)']), { count: 3, label: 'Portionen' })
+  assert.deepEqual(yieldOf(['Für 4 Brötchen:', '250 g Mehl']), { count: 4, label: 'Brötchen', text: '4 Brötchen' })
+  assert.deepEqual(yieldOf(['(für 3 Portionen)']), { count: 3, label: 'Portionen', text: '3 Portionen' })
   assert.equal(yieldOf(['250 g Mehl']), null)
   assert.equal(yieldOf(['Blueprint:', 'Das macht z.B. für 2 Liter Suppe:']), null)
   assert.equal(scale('Für 4 Brötchen:', 1.5), 'Für 6 Brötchen:')
@@ -61,4 +61,15 @@ test('Antippbare Menge, Eingabe und Faktor', () => {
   assert.ok(Number.isNaN(parseNumber('abc')))
   assert.equal(formatFactor(1.5), '1½')
   assert.equal(formatFactor(0.7333), '0,73')
+})
+
+test('Portionen aus dem Formular werden zur ersten Zeile', () => {
+  const first = text => withYield(text, ['250 g Mehl'])?.[0]
+  assert.equal(first('4'), 'Für 4 Portionen:')
+  assert.equal(first(' 1 '), 'Für 1 Portion:')
+  assert.equal(first('für 2 Personen:'), 'Für 2 Personen:')
+  assert.equal(first('1,5 kg Marmelade'), 'Für 1,5 kg Marmelade:')
+  assert.equal(first('ein paar'), undefined)
+  assert.deepEqual(withYield('', ['250 g Mehl']), ['250 g Mehl'])
+  assert.deepEqual(withYield('6 Brötchen', ['Für 4 Brötchen:', '250 g Mehl']), ['Für 6 Brötchen:', '250 g Mehl'])
 })

@@ -9,6 +9,7 @@ import Ingredients from "../components/Ingredients";
 import ShareButton from '../components/ShareButton';
 import { DetailSkeleton } from '../components/Skeletons';
 import { loadCooking, saveCooking } from '../lib/cooking';
+import { usePageTitle } from '../lib/focus';
 import { useLeave } from '../lib/useLeave';
 
 const HERO_MAX = 340;
@@ -32,7 +33,7 @@ function RecipeDetail({ slug }) {
     const navigate = useNavigate()
     const goBack = useLeave('/')
     const moving = useViewTransitionState(`/rezept/${slug}`)
-    const [deleteConfirm, setDeleteConfirm] = useState(false)
+    const [deleteConfirm, setDeleteConfirm] = useState(null) // null = noch nicht gefragt
     const rafRef = useRef(null);
     const heroRef = useRef(null);
     const imgRef = useRef(null);
@@ -43,6 +44,7 @@ function RecipeDetail({ slug }) {
     const toolsRef = useRef(null);
 
     const recipe = recipes?.find(r => r.slug === slug);
+    usePageTitle(recipe?.title)
 
     function updateCooking(change) {
         const next = { factor, done, ...change };
@@ -155,7 +157,7 @@ function RecipeDetail({ slug }) {
                                 <Pencil size={18} />
                             </Link>
                         )}
-                        <FavoriteButton recipeId={recipe.id} />
+                        <FavoriteButton recipe={recipe} />
                         <ShareButton title={recipe.title} />
                     </div>
                     {/* Am Rechner im Kopfbild, am Handy unten rechts in Daumennähe. Beides bleibt beim Scrollen stehen. */}
@@ -192,10 +194,10 @@ function RecipeDetail({ slug }) {
                             <div className="delete-confirm">
                                 <span>Wirklich löschen?</span>
                                 <button className="btn btn--danger" onClick={handleDelete}>Ja, löschen</button>
-                                <button className="btn btn--muted" onClick={() => setDeleteConfirm(false)}>Abbrechen</button>
+                                <button autoFocus className="btn btn--muted" onClick={() => setDeleteConfirm(false)}>Abbrechen</button>
                             </div>
                         ) : (
-                            <button className="btn btn--muted" onClick={() => setDeleteConfirm(true)}>
+                            <button autoFocus={deleteConfirm === false} className="btn btn--muted" onClick={() => setDeleteConfirm(true)}>
                                 <Trash2 size={18} /> Rezept löschen
                             </button>
                         )}

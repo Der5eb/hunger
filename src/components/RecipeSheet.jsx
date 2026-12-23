@@ -4,6 +4,7 @@ import { Trash2, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
 import { createAutosave, isEmptyDraft } from '../lib/draft'
+import { useModal } from '../lib/focus'
 import { uploadImage } from '../lib/image'
 import { useLeave } from '../lib/useLeave'
 import RecipeForm from './RecipeForm'
@@ -66,9 +67,7 @@ function Sheet({ slug, openedDraft }) {
   const recipe = slug ? recipes?.find(r => r.slug === slug) : null
   const hasDraft = !!draft || !!status
 
-  useEffect(() => {
-    if (!dialogRef.current.open) dialogRef.current.showModal()
-  }, [])
+  useModal(dialogRef)
 
   // Vor dem Bearbeiten den neuesten Stand holen, um nichts vom anderen zu überschreiben.
   useEffect(() => {

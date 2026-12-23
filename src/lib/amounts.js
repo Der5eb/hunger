@@ -97,5 +97,14 @@ export function scaleLine(line, factor) {
 // "Für 4 Brötchen:" in der ersten Zeile
 export function yieldOf(ingredients) {
   const match = ingredients[0] && clean(ingredients[0]).match(YIELD)
-  return match ? { count: parseNumber(match[1]), label: match[2] } : null
+  return match ? { count: parseNumber(match[1]), label: match[2], text: `${match[1]} ${match[2]}` } : null
+}
+
+// Setzt "4 Portionen" als erste Zeile vor die Zutaten. Nur "4" heißt Portionen. null, wenn vorn keine Zahl steht.
+export function withYield(text, ingredients) {
+  if (!text.trim()) return ingredients
+  const label = clean(text).replace(/^für\s+/i, '').replace(/[\s:]+$/, '').replace(/^(\d+)$/, (_, n) => `${n} ${n === '1' ? 'Portion' : 'Portionen'}`)
+  const line = `Für ${label}:`
+  if (!yieldOf([line])) return null
+  return [line, ...(yieldOf(ingredients) ? ingredients.slice(1) : ingredients)]
 }

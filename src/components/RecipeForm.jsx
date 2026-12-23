@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Camera, Images, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
+import { withYield, yieldOf } from '../lib/amounts'
 import { uploadImage } from '../lib/image'
 import { stepLines, toLines, uniqueSlug } from '../lib/recipe'
 
@@ -12,10 +13,12 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   const { user } = useAuth()
   const { recipes } = useRecipes()
 
+  const recipeYield = yieldOf(recipe?.ingredients ?? []) // steht als erste Zeile in den Zutaten, hier ein eigenes Feld
   const [values, setValues] = useState(() => ({
     title: recipe?.title ?? draft?.title ?? '',
     duration: recipe?.duration ?? draft?.duration ?? '',
-    ingredients: recipe?.ingredients?.join('\n') ?? draft?.ingredients ?? '',
+    portions: recipeYield?.text ?? draft?.portions ?? '',
+    ingredients: recipe?.ingredients?.slice(recipeYield ? 1 : 0).join('\n') ?? draft?.ingredients ?? '',
     steps: recipe?.steps?.join('\n') ?? draft?.steps ?? '',
   }))
   const [tags, setTags] = useState(recipe?.tags ?? draft?.tags ?? [])
@@ -24,6 +27,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   const [savedImage, setSavedImage] = useState(recipe?.image_url || draft?.image_url || null)
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(savedImage)
+  const portionsRef = useRef(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
 
@@ -72,6 +76,11 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   }
 
   async function handleSubmit() {
+    const ingredients = withYield(values.portions, toLines(values.ingredients))
+    if (!ingredients) {
+      setError('Bei „Ergibt“ muss vorn eine Zahl stehen, zum Beispiel „4 Portionen“.')
+      return portionsRef.current.focus()
+    }
     setSaving(true)
     setError(null)
 
@@ -79,7 +88,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
       title: values.title.trim(),
       duration: values.duration,
       tags,
-      ingredients: toLines(values.ingredients),
+      ingredients,
       steps: stepLines(values.steps),
       image_url: savedImage,
     }
@@ -121,9 +130,15 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
           <input {...field('title')} placeholder="z.B. Spaghetti Cacio e Pepe" />
         </div>
 
-        <div className="form-group">
-          <label htmlFor="recipe-duration">Dauer</label>
-          <input {...field('duration')} placeholder="z.B. 30 min" />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="recipe-duration">Dauer</label>
+            <input {...field('duration')} placeholder="z.B. 30 min" />
+          </div>
+          <div className="form-group">
+            <label htmlFor="recipe-portions">Ergibt</label>
+            <input {...field('portions')} ref={portionsRef} placeholder="z.B. 4 Portionen" />
+          </div>
         </div>
 
         <div className="form-group">

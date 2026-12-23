@@ -1,4 +1,5 @@
 import { useRecipes } from "../context/RecipesContext";
+import { usePageTitle } from "../lib/focus";
 import { useScrollMemory } from "../lib/useScrollMemory";
 import { searchRecipes } from "../lib/recipe";
 import DraftList from "../components/DraftList";
@@ -9,6 +10,7 @@ import { CardSkeletons } from "../components/Skeletons";
 function HomePage() {
   const { recipes, failed, filter, setFilter } = useRecipes();
   const { search, tags: activeTags } = filter;
+  usePageTitle();
   useScrollMemory("homepage-scroll", !!recipes);
 
   if (!recipes) {

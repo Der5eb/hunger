@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
+import { usePageTitle } from '../lib/focus'
 import { useScrollMemory } from '../lib/useScrollMemory'
 import ProfileMenu from '../components/ProfileMenu'
 import RecipeCard from '../components/RecipeCard'
@@ -10,6 +11,7 @@ function FavoritesPage() {
   const { user } = useAuth()
   const { recipes, failed, favoriteIds, favoritesReady } = useRecipes()
   const ready = !!recipes && favoritesReady
+  usePageTitle('Favoriten')
   useScrollMemory('favorites-scroll', ready)
 
   if (!user) return <Navigate to="/login" replace />

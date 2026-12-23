@@ -1,5 +1,5 @@
-export function isEmptyDraft({ title, duration, ingredients, steps, tags, image_url, imageFile }) {
-  return ![title, duration, ingredients, steps].some(text => text?.trim()) && !tags?.length && !image_url && !imageFile
+export function isEmptyDraft({ title, duration, portions, ingredients, steps, tags, image_url, imageFile }) {
+  return ![title, duration, portions, ingredients, steps].some(text => text?.trim()) && !tags?.length && !image_url && !imageFile
 }
 
 // Speichert kurz nach der letzten Eingabe. write(content) meldet mit true, dass alles gespeichert ist.

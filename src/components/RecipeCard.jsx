@@ -11,7 +11,7 @@ function RecipeCard({ recipe, hits = [] }) {
   return (
     <div className="recipe-card-wrapper">
       <div className="recipe-card-favorite">
-        <FavoriteButton recipeId={recipe.id} />
+        <FavoriteButton recipe={recipe} />
       </div>
       <Link to={`/rezept/${recipe.slug}`} className="recipe-card" viewTransition>
         <div className="recipe-card-image" style={moving ? { viewTransitionName: 'recipe-photo' } : undefined}>

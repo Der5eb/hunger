@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { usePageTitle } from '../lib/focus'
 import { supabase, recoveryLinkFailed } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 
@@ -28,6 +29,7 @@ function SetPasswordPage() {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  usePageTitle('Passwort setzen')
 
   async function handleSubmit(e) {
     e.preventDefault()
