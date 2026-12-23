@@ -1,7 +1,9 @@
-// Kurze Meldung am unteren Rand, immer nur eine. action ist ein Knopf { label, run }.
+// Kurze Meldung am unteren Rand, immer nur eine. action ist ein Knopf { label, run, total }, total die volle Zeit in ms.
+// duration kann kürzer sein, wenn ein Teil schon abgelaufen ist.
 // onClose läuft, wenn die Meldung verschwindet, ohne dass der Knopf benutzt wurde.
 let current = null
 let timer
+let count = 0
 const listeners = new Set()
 
 function set(next) {
@@ -17,9 +19,9 @@ export function subscribeToast(listener) {
   return () => listeners.delete(listener)
 }
 
-export function showToast(toast, duration = toast.action ? 10_000 : 5000) {
+export function showToast(toast, duration = 5000) {
   closeToast()
-  set(toast)
+  set({ ...toast, duration, key: ++count })
   timer = setTimeout(closeToast, duration)
 }
 

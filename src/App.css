@@ -25,7 +25,8 @@
   --glass: rgba(250,248,244,0.68);
   --glass-line: rgba(26,26,26,0.1);
   --glass-btn: rgba(255,255,255,0.75);
-  --toast: #26231e;
+  --toast: #ffffff;
+  --undo: #ebc961;
   --radius: 12px;
   --shadow: 0 2px 12px rgba(0,0,0,0.08);
   --sidebar-width: 250px;
@@ -54,6 +55,7 @@
   --glass-line: rgba(255,255,255,0.12);
   --glass-btn: rgba(24,27,32,0.7);
   --toast: #353b45;
+  --undo: rgba(235,201,97,0.35);
   --shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
 
@@ -1734,11 +1736,12 @@ a.form-submit {
   max-width: 32rem;
   padding: 0.35rem 0.35rem 0.35rem 1rem;
   border-radius: var(--radius);
+  border: 1px solid var(--chip-border);
   background: var(--toast);
-  color: #fff;
+  color: var(--text);
   font-size: 0.95rem;
   text-align: left;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
   pointer-events: auto;
   animation: fade-up 0.2s var(--ease-out);
 }
@@ -1749,16 +1752,32 @@ a.form-submit {
 }
 
 .toast button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 44px;
-  padding: 0 0.85rem;
-  border: none;
+  padding: 0 1rem;
+  border: 1px solid var(--chip-border);
   border-radius: 8px;
-  background: none;
-  color: var(--gold);
+  background: var(--chip);
+  color: var(--text);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Verbleibende Zeit für „Rückgängig“ */
+.toast button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--undo);
+  transform-origin: left;
+  animation: run-out var(--total) var(--elapsed) linear both;
+}
+
+@keyframes run-out { to { transform: scaleX(0); } }
 
 /* ============================================
    HANDY
