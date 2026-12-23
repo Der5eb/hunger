@@ -312,10 +312,9 @@ input, textarea {
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
   z-index: 100;
-  justify-content: space-around;
-  align-items: center;
-  padding: 0.4rem 0.5rem;
-  gap: 0.6rem;
+  align-items: stretch;
+  padding: 6px; /* rundum gleich, damit die aktive Fläche gleichmäßig sitzt */
+  gap: 6px;
   border-radius: var(--radius);
 }
 
@@ -325,7 +324,9 @@ input, textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.2;
   color: var(--text);
   text-decoration: none;
   font-size: min(var(--size-xs), 4.2vw); /* bei großer Schrift passt sonst „Favoriten“ nicht hinein */
@@ -334,10 +335,12 @@ input, textarea {
   border: none;
   border-radius: var(--radius-s);
   cursor: pointer;
-  padding: 0.7rem 0.25rem 0.5rem;
+  padding: 0 0.25rem;
   font-weight: 500;
   transition: color 0.15s;
 }
+
+.bottom-nav-link svg { flex-shrink: 0; }
 
 .bottom-nav-link--active {
   color: var(--text);
@@ -992,6 +995,9 @@ input, textarea {
   transition: transform 0.15s;
   view-transition-name: cook;
 }
+
+/* Die Mütze ist unten schwerer und wirkt mittig gesetzt zu tief. */
+.cook-btn svg { transform: translateY(-2px); }
 
 /* Portionsrechner */
 .portion {
