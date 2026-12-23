@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { usePageTitle } from '../lib/focus'
 import { supabase } from '../lib/supabase'
 
@@ -28,7 +28,7 @@ function LoginPage() {
     <div className="login-page">
       <form className="login-card" onSubmit={handleLogin}>
         <h1 className="login-title">Willkommen zurück.</h1>
-        <p className="login-subtitle">Meld dich an, um Rezepte zu verwalten.</p>
+        <p className="login-subtitle">Meld dich an, um Rezepte zu verwalten. Zum Lesen und Kochen brauchst du kein Konto.</p>
 
         <div className="form-group">
           <label htmlFor="login-email">E-Mail</label>
@@ -60,6 +60,7 @@ function LoginPage() {
         <button className="form-submit" disabled={loading}>
           {loading ? 'Meldet an...' : 'Einloggen'}
         </button>
+        <Link to="/" className="btn btn--muted login-back">Zu den Rezepten</Link>
       </form>
     </div>
   )

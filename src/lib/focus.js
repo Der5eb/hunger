@@ -6,7 +6,7 @@ export function usePageTitle(name) {
   useEffect(() => { document.title = name ? `${name} – Hunger` : 'Hunger' }, [name])
 }
 
-function focusHeading() {
+export function focusHeading() {
   const heading = document.querySelector('.app-main h1') ?? document.querySelector('.app-main')
   heading.tabIndex = -1
   heading.focus({ preventScroll: true })
@@ -23,7 +23,7 @@ export function useFocusOnNavigation() {
     const from = lastPath.current
     if (from === pathname) return
     lastPath.current = pathname
-    const card = type === 'POP' && document.querySelector(`.app-main a[href=${JSON.stringify(`#${from}`)}]`)
+    const card = type === 'POP' && document.querySelector(`.app-main .recipe-card[href=${JSON.stringify(`#${from}`)}]`)
     if (card) card.focus({ preventScroll: true })
     else focusHeading()
   }, [pathname, type])

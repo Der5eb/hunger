@@ -1,5 +1,5 @@
 import { useRecipes } from "../context/RecipesContext";
-import { usePageTitle } from "../lib/focus";
+import { focusHeading, usePageTitle } from "../lib/focus";
 import { useScrollMemory } from "../lib/useScrollMemory";
 import { searchRecipes } from "../lib/recipe";
 import DraftList from "../components/DraftList";
@@ -32,6 +32,11 @@ function HomePage() {
   function toggleTag(tag) {
     const tags = activeTags.includes(tag) ? activeTags.filter((t) => t !== tag) : [...activeTags, tag];
     setFilter({ ...filter, tags });
+  }
+
+  function resetFilter() {
+    setFilter({ search: "", tags: [] });
+    focusHeading(); // der Knopf verschwindet
   }
 
   const filtered = searchRecipes(recipes, search)
@@ -83,6 +88,7 @@ function HomePage() {
         {filtered.length === 0 && (
           <div className="empty-state">
             <p>{recipes.length === 0 ? "Noch keine Rezepte vorhanden." : "Kein Rezept passt zu Suche und Filter."}</p>
+            {recipes.length > 0 && <button className="btn btn--muted" onClick={resetFilter}>Suche und Filter zurücksetzen</button>}
           </div>
         )}
       </div>

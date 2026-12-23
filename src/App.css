@@ -621,6 +621,8 @@ input, textarea {
   font-size: 1rem;
 }
 
+.empty-state .btn { margin-top: 1.25rem; }
+
 .empty-state strong {
   color: var(--text);
 }
@@ -1615,6 +1617,12 @@ input, textarea {
 
 .login-card .form-submit {
   width: 100%;
+}
+
+.login-back {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.75rem;
 }
 
 a.form-submit {

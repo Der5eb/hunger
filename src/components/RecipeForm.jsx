@@ -27,6 +27,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   const [savedImage, setSavedImage] = useState(recipe?.image_url || draft?.image_url || null)
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(savedImage)
+  const titleRef = useRef(null)
   const portionsRef = useRef(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
@@ -76,6 +77,10 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
   }
 
   async function handleSubmit() {
+    if (!values.title.trim()) {
+      setError('Bitte gib einen Titel ein.')
+      return titleRef.current.focus()
+    }
     const ingredients = withYield(values.portions, toLines(values.ingredients))
     if (!ingredients) {
       setError('Bei „Ergibt“ muss vorn eine Zahl stehen, zum Beispiel „4 Portionen“.')
@@ -127,7 +132,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
       <div className="sheet-body">
         <div className="form-group">
           <label htmlFor="recipe-title">Titel *</label>
-          <input {...field('title')} placeholder="z.B. Spaghetti Cacio e Pepe" />
+          <input {...field('title')} ref={titleRef} autoFocus={!recipe && !draft} required placeholder="z.B. Spaghetti Cacio e Pepe" />
         </div>
 
         <div className="form-row">
@@ -213,7 +218,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
 
       <footer className="sheet-footer">
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="form-submit" onClick={handleSubmit} disabled={saving || !values.title.trim()}>
+        <button className="form-submit" onClick={handleSubmit} disabled={saving}>
           {saving ? 'Speichert...' : recipe ? 'Änderungen speichern' : 'Rezept speichern'}
         </button>
       </footer>

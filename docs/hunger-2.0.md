@@ -22,7 +22,7 @@
 - **Foto entfernen:** leert nur das Feld am Rezept. Die Bilddatei bleibt im Speicher, wie beim Austauschen auch.
 - **Tastatur und Vorlesefunktion:** Nach einem Seitenwechsel geht der Fokus auf die Überschrift, nach dem Zurückgehen auf die geöffnete Kachel, nach dem Schließen einer Karte auf den Knopf davor (`src/lib/focus.js`). Der Browser-Tab zeigt den Namen der Seite.
 - **Große Schrift:** Die Grundschrift steht in Prozent, damit die Einstellung des Browsers gilt. Unter 19,9em Breite zeigt das Kopfbild keine Tags und einen kleineren Titel.
-- **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts.
+- **Startseite (Handy):** Rezeptkacheln über die ganze Breite, Filter in einer Zeile, Logout im Profil oben rechts. Die lange Liste ist gewollt, sie ist zum Stöbern da. Fotos laden erst beim Scrollen.
 - **Dunkelmodus:** Auswahl Auto, Hell oder Dunkel, gespeichert pro Gerät. Auto folgt der Einstellung des Geräts. Alle Farben stehen oben in `App.css`.
 - **Adresse eines Rezepts** bleibt beim Umbenennen gleich, damit geteilte Links gültig bleiben.
 
