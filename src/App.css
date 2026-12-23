@@ -19,15 +19,26 @@
   --danger: #c43d3d;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --nav: #ebc961;
-  --nav-glass: rgba(234,195,78,0.85);
+  --nav-glass: rgba(255,255,255,0.86);
   --nav-hover: rgba(0,0,0,0.1);
-  --nav-active: rgba(255,232,107,0.4);
+  --nav-active: rgba(235,201,97,0.45);
   --glass: rgba(250,248,244,0.68);
   --glass-line: rgba(26,26,26,0.1);
   --glass-btn: rgba(255,255,255,0.75);
   --toast: #ffffff;
   --undo: #ebc961;
+  /* Radien: Bedienelemente, Flächen, große Karten. Ganz rund ist nur, was schwebt, plus Schalter. */
+  --radius-s: 8px;
   --radius: 12px;
+  --radius-l: 20px;
+  --round: 999px;
+  /* Schriftgrößen, mehr gibt es nicht */
+  --size-xs: 0.8rem;
+  --size-s: 0.875rem;
+  --size-m: 1rem;
+  --size-l: 1.125rem;
+  --size-xl: 1.375rem;
+  --size-xxl: 2rem;
   --shadow: 0 2px 12px rgba(0,0,0,0.08);
   --sidebar-width: 250px;
   --bottomnav-height: 80px;
@@ -163,7 +174,7 @@ input, textarea {
 }
 
 .sidebar-logo {
-  font-size: 1rem;
+  font-size: var(--size-m);
   font-weight: 600;
   margin-top: 0.4rem;
   text-decoration: none;
@@ -179,7 +190,7 @@ input, textarea {
   padding: 0.5rem 0.75rem;
   display: flex;
   align-items: center;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   flex-shrink: 0;
   transition: background 0.15s;
 }
@@ -196,8 +207,8 @@ input, textarea {
   text-decoration: none;
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.5rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  border-radius: var(--radius-s);
+  font-size: var(--size-m);
   font-family: inherit;
   font-weight: 500;
   background: none;
@@ -254,8 +265,8 @@ input, textarea {
   gap: 0.15rem;
   min-width: 56px;
   min-height: 52px;
-  border-radius: 8px;
-  font-size: 0.75rem;
+  border-radius: var(--radius-s);
+  font-size: var(--size-xs);
   line-height: 1.2;
   font-weight: 500;
   cursor: pointer;
@@ -295,6 +306,7 @@ input, textarea {
   right: 0.5rem;
   height: var(--bottomnav-height);
   background: var(--nav-glass);
+  border: 1px solid var(--glass-line);
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   transform: translateZ(0);
@@ -304,7 +316,7 @@ input, textarea {
   align-items: center;
   padding: 0.4rem 0.5rem;
   gap: 0.6rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 
 .bottom-nav-link {
@@ -316,11 +328,11 @@ input, textarea {
   gap: 0.2rem;
   color: var(--text);
   text-decoration: none;
-  font-size: min(0.8rem, 4.2vw); /* bei großer Schrift passt sonst „Favoriten“ nicht hinein */
+  font-size: min(var(--size-xs), 4.2vw); /* bei großer Schrift passt sonst „Favoriten“ nicht hinein */
   font-family: inherit;
   background: none;
   border: none;
-  border-radius: 0.3rem;
+  border-radius: var(--radius-s);
   cursor: pointer;
   padding: 0.7rem 0.25rem 0.5rem;
   font-weight: 500;
@@ -345,9 +357,10 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  min-height: 44px;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-s);
+  font-size: var(--size-s);
   font-family: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -356,40 +369,14 @@ input, textarea {
   transition: opacity 0.15s, background 0.15s, transform 0.15s;
 }
 
-.btn--primary {
-  background: var(--gold);
-  color: white;
-}
-
-.btn--primary:hover {
-  opacity: 0.9;
-}
-
-.btn--primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn--ghost {
-  background: rgba(255,255,255,0.15);
-  color: white;
-  border: 1px solid rgba(255,255,255,0.4);
-  backdrop-filter: blur(4px);
-}
-
-.btn--ghost:hover {
-  opacity: 0.9;
-}
-
 .btn--muted {
   background: var(--chip);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
+  color: var(--text);
+  border: 1px solid var(--chip-border);
 }
 
 .btn--muted:hover {
   border-color: var(--gold);
-  color: var(--text);
 }
 
 /* ============================================
@@ -462,7 +449,7 @@ input, textarea {
 
 .profile-menu p {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   padding: 0 0.5rem 0.5rem;
   overflow-wrap: anywhere;
 }
@@ -489,17 +476,17 @@ input, textarea {
   gap: 0.4rem;
   min-height: 44px;
   padding: 0 1rem;
-  border-radius: 22px;
+  border-radius: var(--round);
   background: var(--gold-light);
   color: var(--text);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   font-weight: 500;
   white-space: nowrap;
 }
 
 .page-title {
-  font-size: 2rem;
+  font-size: var(--size-xxl);
   color: var(--text);
   margin-bottom: 1.5rem;
   text-align: left;
@@ -515,9 +502,9 @@ input, textarea {
 .search-input {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   padding: 0.75rem 1rem;
-  font-size: 0.95rem;
+  font-size: var(--size-m);
   font-family: inherit;
   color: var(--text);
   width: 100%;
@@ -543,7 +530,7 @@ input, textarea {
 }
 
 .drafts h2 {
-  font-size: 1rem;
+  font-size: var(--size-m);
   padding: 0 2rem;
   margin-bottom: 0.6rem;
 }
@@ -580,7 +567,7 @@ input, textarea {
   height: 48px;
   display: grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   overflow: hidden;
   background: var(--gold-light);
 }
@@ -601,8 +588,8 @@ input, textarea {
   white-space: nowrap;
 }
 
-.draft-text strong { font-size: 0.95rem; font-weight: 600; }
-.draft-text small { font-size: 0.8rem; color: var(--text-muted); }
+.draft-text strong { font-size: var(--size-m); font-weight: 600; }
+.draft-text small { font-size: var(--size-xs); color: var(--text-muted); }
 
 /* ============================================
    RECIPE GRID
@@ -620,7 +607,7 @@ input, textarea {
   text-align: center;
   padding: 4rem 2rem;
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: var(--size-m);
 }
 
 .empty-state .btn { margin-top: 1.25rem; }
@@ -667,22 +654,13 @@ input, textarea {
   overflow: hidden;
   background: var(--gold-light);
   flex-shrink: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-s);
 }
 
 .recipe-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.recipe-card-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
 }
 
 .recipe-card-body {
@@ -694,14 +672,14 @@ input, textarea {
 }
 
 .recipe-card-title {
-  font-size: 1.05rem;
+  font-size: var(--size-l);
   font-weight: 600;
   color: var(--text);
   text-align: left;
 }
 
 .recipe-card-duration {
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   color: var(--text-muted);
   display: inline-flex;
   align-items: center;
@@ -710,7 +688,7 @@ input, textarea {
 }
 
 .recipe-card-hits {
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   color: var(--text);
   text-align: left;
 }
@@ -733,15 +711,18 @@ input, textarea {
 /* ============================================
    TAGS
    ============================================ */
+/* Nur Text, denn antippen lassen sie sich hier nicht. Die Filter sind .tag-option. */
 .recipe-tag {
-  background: var(--chip);
   color: var(--text-muted);
-  border: 1px solid var(--chip-border);
-  border-radius: 4px;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: var(--size-s);
 }
+
+.recipe-tag:not(:last-child)::after {
+  content: '·';
+  margin-left: 0.4rem;
+}
+
+.detail-hero .recipe-tag { color: rgba(255,255,255,0.85); }
 
 .tag-selector {
   display: flex;
@@ -754,9 +735,9 @@ input, textarea {
   background: var(--chip);
   color: var(--text-muted);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   padding: 0.3rem 0.75rem;
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
@@ -789,17 +770,17 @@ input, textarea {
 
 .tag-new-input input {
   border: 1px solid var(--gold);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   padding: 0.3rem 0.6rem;
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   font-family: inherit;
   color: var(--text);
   background: var(--surface);
   width: 120px;
 }
 
-.tag-confirm { color: var(--text); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0.3rem 0.5rem; cursor: pointer; }
-.tag-cancel { color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0.3rem 0.5rem; cursor: pointer; }
+.tag-confirm { color: var(--text); background: none; border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0.3rem 0.5rem; cursor: pointer; }
+.tag-cancel { color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0.3rem 0.5rem; cursor: pointer; }
 
 /* ============================================
    RUNDE BUTTONS (Zurück, Bearbeiten, Favorit, Teilen, Schließen)
@@ -861,7 +842,7 @@ input, textarea {
   right: 0.5rem;
   overflow: hidden;
   z-index: 100;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 
 .detail-hero img {
@@ -901,7 +882,7 @@ input, textarea {
   text-wrap: balance;
   position: sticky; /* hält den Titel sichtbar, wenn das Bild schrumpft */
   top: 1.5rem;
-  font-size: min(2rem, var(--title-max, 11vw));
+  font-size: min(var(--size-xxl), var(--title-max, 11vw));
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -918,7 +899,7 @@ input, textarea {
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
   color: rgba(255,255,255,0.85);
-  font-size: 0.95rem;
+  font-size: var(--size-m);
   margin-bottom: 0.75rem;
 }
 
@@ -951,7 +932,7 @@ input, textarea {
 }
 
 .detail-section h2 {
-  font-size: 1.5rem;
+  font-size: var(--size-xl);
   font-weight: 600;
   margin-bottom: 1rem;
   min-height: 46px; /* gleiche Höhe wie die Zeile mit dem Schalter */
@@ -973,7 +954,7 @@ input, textarea {
 .ingredient-list li {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
-  font-size: 0.95rem;
+  font-size: var(--size-m);
 }
 
 .section-head {
@@ -1001,10 +982,10 @@ input, textarea {
   gap: 0.5rem;
   min-height: 48px;
   padding: 0 1.25rem;
-  border-radius: 24px;
+  border-radius: var(--round);
   background: var(--gold);
   color: var(--on-gold);
-  font-size: 1rem;
+  font-size: var(--size-m);
   font-weight: 500;
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0,0,0,0.25);
@@ -1040,7 +1021,7 @@ input, textarea {
   background: var(--chip);
   color: var(--text);
   border: 1px solid var(--chip-border);
-  border-radius: 50%;
+  border-radius: var(--radius-s);
   cursor: pointer;
 }
 
@@ -1082,7 +1063,7 @@ input, textarea {
 
 /* Zeigt nach dem Umrechnen kurz, welche Mengen neu sind */
 .amount--new {
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   animation: amount-new 0.6s ease-out;
 }
 
@@ -1097,11 +1078,11 @@ input, textarea {
 .amount-edit input {
   width: 4.5rem;
   font: inherit;
-  font-size: 1rem; /* unter 16px zoomt iOS beim Antippen hinein */
+  font-size: var(--size-m); /* unter 16px zoomt iOS beim Antippen hinein */
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--accent);
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   padding: 0.15rem 0.4rem;
 }
 
@@ -1114,7 +1095,7 @@ input, textarea {
 
 .step-note {
   margin-bottom: 1rem;
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   color: var(--text-muted);
 }
 
@@ -1156,7 +1137,7 @@ input, textarea {
 
 .cook-status {
   min-height: 1.4rem;
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   color: var(--text-muted);
 }
 
@@ -1182,7 +1163,7 @@ input, textarea {
 
 .cook-ingredients li {
   padding: 0.4rem 0;
-  font-size: 1.1rem;
+  font-size: var(--size-l);
 }
 
 .cook-steps {
@@ -1209,7 +1190,7 @@ input, textarea {
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  font-size: 1.35rem;
+  font-size: var(--size-xl);
   line-height: 1.5;
   cursor: pointer;
 }
@@ -1234,7 +1215,7 @@ input, textarea {
 
 .cook-finished {
   padding: 1.5rem 1rem;
-  font-size: 1.35rem;
+  font-size: var(--size-xl);
   font-weight: 500;
 }
 
@@ -1248,7 +1229,7 @@ input, textarea {
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   color: var(--text-muted);
   cursor: pointer;
 }
@@ -1259,7 +1240,7 @@ input, textarea {
   position: relative;
   width: 44px;
   height: 26px;
-  border-radius: 13px;
+  border-radius: var(--round);
   background: var(--switch-off);
   cursor: pointer;
   transition: background 0.2s;
@@ -1287,7 +1268,7 @@ input, textarea {
 
 .ingredient-list .ingredient-heading {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   border-bottom: none;
 }
 
@@ -1318,7 +1299,7 @@ input, textarea {
 
 .ingredients-hint {
   margin-top: 0.5rem;
-  font-size: 0.85rem;
+  font-size: var(--size-s);
   color: var(--text-muted);
 }
 
@@ -1331,7 +1312,7 @@ input, textarea {
 
 .steps-list li {
   line-height: 1.7;
-  font-size: 0.95rem;
+  font-size: var(--size-m);
 }
 
 .detail-actions{
@@ -1346,7 +1327,7 @@ input, textarea {
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-  font-size: 0.9rem;
+  font-size: var(--size-s);
 }
 
 .btn--danger {
@@ -1370,7 +1351,7 @@ input, textarea {
   max-height: none;
   margin: auto auto 0;
   border: none;
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
   background: var(--glass);
   -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
@@ -1420,7 +1401,7 @@ input, textarea {
 }
 
 .sheet-header h1 {
-  font-size: 1.35rem;
+  font-size: var(--size-xl);
   letter-spacing: -0.02em;
   margin: 0;
   color: var(--text);
@@ -1431,7 +1412,7 @@ input, textarea {
 
 .sheet-status {
   min-height: 1.3em;
-  font-size: 0.8rem;
+  font-size: var(--size-xs);
   line-height: 1.3;
 }
 
@@ -1458,7 +1439,7 @@ input, textarea {
 
 .form-error {
   color: var(--error);
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   margin-bottom: 0.75rem;
 }
 
@@ -1477,7 +1458,7 @@ input, textarea {
 
 .form-group label,
 .form-label {
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   font-weight: 500;
   text-align: left;
   color: var(--text-muted);
@@ -1488,9 +1469,9 @@ input, textarea {
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   padding: 0.75rem 1rem;
-  font-size: 1rem; /* unter 16px zoomt iOS beim Antippen hinein */
+  font-size: var(--size-m); /* unter 16px zoomt iOS beim Antippen hinein */
   font-family: inherit;
   color: var(--text);
   transition: border-color 0.2s;
@@ -1514,9 +1495,9 @@ input, textarea {
   gap: 0.4rem;
   background: var(--chip);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   padding: 0.6rem 1.2rem;
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   font-family: inherit;
   color: var(--text-muted);
   cursor: pointer;
@@ -1538,7 +1519,7 @@ input, textarea {
   width: 100%;
   max-height: 250px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   border: 1px solid var(--border);
 }
 
@@ -1550,9 +1531,9 @@ input, textarea {
   min-height: 46px;
   background: var(--gold);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   padding: 0.6rem 1.2rem;
-  font-size: 0.95rem;
+  font-size: var(--size-m);
   font-weight: 500;
   font-family: inherit;
   color: var(--on-gold);
@@ -1590,7 +1571,7 @@ input, textarea {
 .login-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-l);
   padding: 2.5rem;
   width: 100%;
   max-width: 420px;
@@ -1599,21 +1580,21 @@ input, textarea {
 
 .login-title {
   color: var(--text);
-  font-size: 1.75rem;
+  font-size: var(--size-xl);
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
 
 .login-subtitle {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: var(--size-m);
   margin-bottom: 2rem;
   text-align: left;
 }
 
 .login-error {
   color: var(--error);
-  font-size: 0.9rem;
+  font-size: var(--size-s);
   margin-bottom: 1rem;
 }
 
@@ -1652,7 +1633,7 @@ a.form-submit {
   height: 1rem;
   width: 70%;
   margin-top: 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-s);
 }
 
 .skeleton-line--short { width: 35%; }
@@ -1662,7 +1643,7 @@ a.form-submit {
 
 .detail-skeleton-hero {
   height: 340px;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 
 @keyframes skeleton { to { opacity: 0.55; } }
@@ -1681,7 +1662,7 @@ a.form-submit {
 ::view-transition-group(recipe-photo) {
   animation-duration: 0.35s;
   animation-timing-function: var(--ease-out);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   overflow: clip;
 }
 
@@ -1739,7 +1720,7 @@ a.form-submit {
   border: 1px solid var(--chip-border);
   background: var(--toast);
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: var(--size-m);
   text-align: left;
   box-shadow: 0 4px 16px rgba(0,0,0,0.18);
   pointer-events: auto;
@@ -1758,7 +1739,7 @@ a.form-submit {
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid var(--chip-border);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   background: var(--chip);
   color: var(--text);
   font: inherit;
@@ -1799,7 +1780,7 @@ a.form-submit {
   .tag-cancel { min-height: 40px; }
   .tag-confirm,
   .tag-cancel { min-width: 40px; }
-  .tag-new-input input { font-size: 1rem; }
+  .tag-new-input input { font-size: var(--size-m); }
 
   .profile { display: block; }
   .profile-login { display: inline-flex; }
@@ -1816,7 +1797,7 @@ a.form-submit {
   .search-input {
     width: auto;
     margin: 0 1rem;
-    font-size: 1rem;
+    font-size: var(--size-m);
   }
 
   /* Filter in einer Zeile, seitlich wischbar */
@@ -1855,7 +1836,7 @@ a.form-submit {
     -webkit-line-clamp: 2;
   }
   .detail-meta {
-    font-size: min(0.95rem, max(5vw, 14px));
+    font-size: min(var(--size-m), max(5vw, 14px));
     line-height: 1.35;
     margin: 0;
   }
@@ -1875,5 +1856,5 @@ h1:focus,
 }
 
 @media (max-width: 374px) {
-  .page-title { font-size: 1.75rem; }
+  .page-title { font-size: var(--size-xl); }
 }

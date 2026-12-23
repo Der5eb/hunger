@@ -84,7 +84,7 @@ function RecipeDetail({ slug }) {
                 const titleEl = overlayRef.current?.querySelector('.detail-title');
                 // Dreizeilige Titel (Handy) müssen kleiner werden, um ins geschrumpfte Bild zu passen
                 const isLong = scrollContainer.clientWidth < 600 && titleEl?.textContent.length > 40;
-                const titleSize = 2 - (2 - (isLong ? 1.15 : 1.4)) * progress;
+                const titleSize = 2 - (2 - (isLong ? 1.125 : 1.375)) * progress;
                 if (titleEl) titleEl.style.fontSize = `min(${titleSize}rem, var(--title-max, 11vw))`;
 
                 // Meta/Tags/Buttons ausblenden

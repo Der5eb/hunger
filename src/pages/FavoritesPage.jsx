@@ -41,7 +41,7 @@ function FavoritesPage() {
       {favorites.length === 0 ? (
         <div className="empty-state">
           <p>Noch keine Favoriten gespeichert.</p>
-          <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
+          <p style={{ marginTop: '0.5rem', fontSize: 'var(--size-s)' }}>
             Tippe bei einem Rezept auf das Herz, um es hier zu speichern.
           </p>
         </div>
