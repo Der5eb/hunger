@@ -40,6 +40,16 @@
   --size-l: 1.125rem;
   --size-xl: 1.375rem;
   --size-xxl: 2rem;
+  /* Abstände, mehr Stufen gibt es nicht. Kleinste Korrekturen fürs Auge stehen direkt an der Stelle. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --side: var(--space-6); /* Rand links und rechts auf jeder Seite, am Handy schmaler */
+  --inset: var(--space-5); /* dasselbe in Formular und Kochmodus */
   /* Zwei Schatten: was liegt und was schwebt */
   --shadow: 0 2px 12px rgba(0,0,0,0.08);
   --shadow-float: 0 4px 16px rgba(0,0,0,0.18);
@@ -135,7 +145,7 @@ input, textarea {
 
 @media (max-width: 768px) {
   .app-main {
-    padding-bottom: calc(var(--bottomnav-height) + 3rem);
+    padding-bottom: calc(var(--bottomnav-height) + var(--space-7));
   }
 }
 
@@ -150,7 +160,7 @@ input, textarea {
   background: var(--nav);
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1rem;
+  padding: var(--space-5) var(--space-4);
   flex-shrink: 0;
   overflow: hidden;
   transition: width 0.25s ease;
@@ -158,21 +168,21 @@ input, textarea {
 
 .sidebar--collapsed {
   width: 64px;
-  padding: 1.25rem 0.5rem;
+  padding: var(--space-5) var(--space-2);
 }
 
 .sidebar-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-6);
   min-height: 28px;
 }
 
 .sidebar-logo {
   font-size: var(--size-m);
   font-weight: 600;
-  margin-top: 0.4rem;
+  margin-top: var(--space-2);
   text-decoration: none;
   color: var(--text);
   white-space: nowrap;
@@ -183,7 +193,7 @@ input, textarea {
   border: none;
   color: var(--text);
   cursor: pointer;
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   display: flex;
   align-items: center;
   border-radius: var(--radius-s);
@@ -193,11 +203,12 @@ input, textarea {
 .sidebar-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   color: var(--text);
   text-decoration: none;
-  padding: 0.5rem 0.75rem;
-  margin-bottom: 0.5rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
   border-radius: var(--radius-s);
   font-size: var(--size-m);
   font-family: inherit;
@@ -210,7 +221,7 @@ input, textarea {
   white-space: nowrap;
 }
 .sidebar--collapsed .sidebar-link {
-  padding: 0.65rem;
+  padding: var(--space-2);
   justify-content: center;
   gap: 0;
   width: 100%;
@@ -238,7 +249,7 @@ input, textarea {
 /* Hell / Dunkel / wie das Gerät */
 .theme-switch {
   display: flex;
-  gap: 0.25rem;
+  gap: var(--space-1);
 }
 
 .theme-switch label {
@@ -248,7 +259,7 @@ input, textarea {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
+  gap: var(--space-1);
   min-width: 56px;
   min-height: 52px;
   border-radius: var(--radius-s);
@@ -321,7 +332,7 @@ input, textarea {
   border: none;
   border-radius: var(--radius-s);
   cursor: pointer;
-  padding: 0 0.25rem;
+  padding: 0 var(--space-1);
   font-weight: 500;
 }
 
@@ -345,9 +356,9 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: var(--space-2);
   min-height: 44px;
-  padding: 0.5rem 1.2rem;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-s);
   font-size: var(--size-s);
   font-family: inherit;
@@ -380,15 +391,15 @@ input, textarea {
    HOMEPAGE
    ============================================ */
 .page-header {
-  padding: 2rem 2rem 0;
+  padding: var(--space-6) var(--side) 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .page-note {
-  padding: 2rem;
+  padding: var(--space-6) var(--side);
   text-align: left;
 }
 
@@ -401,7 +412,7 @@ input, textarea {
 .profile-guest {
   position: relative;
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .profile {
@@ -426,7 +437,7 @@ input, textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-float);
-  padding: 0.75rem;
+  padding: var(--space-3);
   text-align: left;
   transform-origin: top right;
   animation: menu-in 0.16s var(--ease-out);
@@ -437,19 +448,19 @@ input, textarea {
 .profile-menu p {
   color: var(--text-muted);
   font-size: var(--size-s);
-  padding: 0 0.5rem 0.5rem;
+  padding: 0 var(--space-2) var(--space-2);
   overflow-wrap: anywhere;
 }
 
-.profile-menu .theme-switch + button { margin-top: 0.75rem; }
+.profile-menu .theme-switch + button { margin-top: var(--space-3); }
 
 .profile-menu button {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   width: 100%;
   min-height: 44px;
-  padding: 0 0.5rem;
+  padding: 0 var(--space-2);
   background: none;
   border: none;
   border-top: 1px solid var(--border);
@@ -463,22 +474,22 @@ input, textarea {
 .page-title {
   font-size: var(--size-xxl);
   color: var(--text);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-5);
   text-align: left;
 }
 
 .filter-bar {
-  padding: 0 2rem 1.5rem;
+  padding: 0 var(--side) var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .search-input {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   font-size: var(--size-m);
   font-family: inherit;
   color: var(--text);
@@ -493,29 +504,29 @@ input, textarea {
 .filter-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 /* ============================================
    ENTWÜRFE
    ============================================ */
 .drafts {
-  padding: 0 0 1.5rem;
+  padding: 0 0 var(--space-5);
   text-align: left;
 }
 
 .drafts h2 {
   font-size: var(--size-m);
-  padding: 0 2rem;
-  margin-bottom: 0.6rem;
+  padding: 0 var(--side);
+  margin-bottom: var(--space-2);
 }
 
 /* Eine Zeile, bei vielen Entwürfen seitlich wischbar */
 .drafts ul {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--space-3);
   list-style: none;
-  padding: 2px 2rem;
+  padding: 2px var(--side);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -526,8 +537,8 @@ input, textarea {
 .draft {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem;
+  gap: var(--space-3);
+  padding: var(--space-2);
   border: 1px dashed var(--chip-border);
   border-radius: var(--radius);
   color: var(--text);
@@ -569,20 +580,20 @@ input, textarea {
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.5rem;
-  padding: 0 2rem 2rem;
+  gap: var(--space-5);
+  padding: 0 var(--side) var(--space-6);
   max-width: 100%;
 }
 
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 4rem 2rem;
+  padding: var(--space-7) var(--side);
   color: var(--text-muted);
   font-size: var(--size-m);
 }
 
-.empty-state .btn { margin-top: 1.25rem; }
+.empty-state .btn { margin-top: var(--space-5); }
 
 .empty-state strong {
   color: var(--text);
@@ -609,7 +620,7 @@ input, textarea {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 0.5rem;
+  padding: var(--space-2);
 }
 
 /* Nur mit Maus: am Handy bliebe der Zustand nach dem Antippen hängen */
@@ -636,11 +647,11 @@ input, textarea {
 }
 
 .recipe-card-body {
-  padding: 1rem 0 0;
+  padding: var(--space-4) 0 0;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .recipe-card-title {
@@ -655,7 +666,7 @@ input, textarea {
   color: var(--text-muted);
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--space-1);
   text-align: left;
 }
 
@@ -668,9 +679,9 @@ input, textarea {
 .recipe-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: var(--space-1);
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: var(--space-2);
 }
 
 .recipe-card-favorite {
@@ -691,7 +702,7 @@ input, textarea {
 
 .recipe-tag:not(:last-child)::after {
   content: '·';
-  margin-left: 0.4rem;
+  margin-left: var(--space-1);
 }
 
 .detail-hero .recipe-tag { color: rgba(255,255,255,0.85); }
@@ -699,7 +710,7 @@ input, textarea {
 .tag-selector {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
   align-items: center;
 }
 
@@ -707,13 +718,13 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: var(--space-1);
   min-height: 40px;
   background: var(--chip);
   color: var(--text);
   border: 1px solid var(--chip-border);
   border-radius: var(--radius-s);
-  padding: 0.3rem 0.75rem;
+  padding: var(--space-1) var(--space-3);
   font-size: var(--size-s);
   font-family: inherit;
   font-weight: 500;
@@ -735,7 +746,7 @@ input, textarea {
 
 .tag-new-input {
   display: flex;
-  gap: 0.4rem;
+  gap: var(--space-2);
   align-items: center;
 }
 
@@ -748,7 +759,7 @@ input, textarea {
 .form-group .tag-new-input input {
   border: 1px solid var(--gold);
   border-radius: var(--radius-s);
-  padding: 0.3rem 0.6rem;
+  padding: var(--space-1) var(--space-2);
   font-size: var(--size-s);
   font-family: inherit;
   color: var(--text);
@@ -829,7 +840,7 @@ input, textarea {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1.5rem var(--hero-side) calc(1.5rem * (1 - var(--shrink, 0)));
+  padding: var(--space-5) var(--hero-side) calc(var(--space-5) * (1 - var(--shrink, 0)));
   background: linear-gradient(to top, rgba(0,0,0,0.75) calc(20% + 40% * var(--shrink, 0)), transparent 100%);
   color: white;
 }
@@ -845,7 +856,7 @@ input, textarea {
   top: 1rem;
   right: 1rem;
   display: flex;
-  gap: 0.6rem;
+  gap: var(--space-2);
 }
 
 .detail-title {
@@ -860,23 +871,23 @@ input, textarea {
   font-weight: 600;
   line-height: 1.1;
   color: white;
-  margin-bottom: calc(0.5rem * (1 - var(--shrink, 0)));
+  margin-bottom: calc(var(--space-2) * (1 - var(--shrink, 0)));
 }
 
 .detail-meta {
   text-align: left;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  gap: var(--space-1) var(--space-5);
   color: rgba(255,255,255,0.85);
   font-size: var(--size-m);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .detail-meta span {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-2);
 }
 
 .detail-content {
@@ -884,27 +895,27 @@ input, textarea {
   min-height: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: var(--space-6) var(--side);
 }
 
 .detail-body {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: var(--space-6);
   text-align: left;
 }
 
 @media (min-width: 768px) {
   .detail-body {
     grid-template-columns: 1fr 2fr;
-    gap: 3rem;
+    gap: var(--space-7);
   }
 }
 
 .detail-section h2 {
   font-size: var(--size-xl);
   font-weight: 600;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   min-height: 46px; /* gleiche Höhe wie die Zeile mit dem Schalter */
   display: flex;
   align-items: center;
@@ -922,7 +933,7 @@ input, textarea {
 .steps-list li { overflow-wrap: anywhere; }
 
 .ingredient-list li {
-  padding: 0.5rem 0;
+  padding: var(--space-2) 0;
   border-bottom: 1px solid var(--border);
   font-size: var(--size-m);
 }
@@ -932,8 +943,8 @@ input, textarea {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0 1rem;
-  margin-bottom: 1rem;
+  gap: 0 var(--space-4);
+  margin-bottom: var(--space-4);
   border-bottom: 2px solid var(--gold);
 }
 
@@ -950,9 +961,9 @@ input, textarea {
   bottom: calc(1rem + (26px - 1rem) * var(--shrink, 0));
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   min-height: 48px;
-  padding: 0 1.25rem;
+  padding: 0 var(--space-5);
   border-radius: var(--round);
   background: var(--gold);
   color: var(--on-gold);
@@ -1005,14 +1016,14 @@ input, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.75rem;
+  gap: var(--space-1); /* fünf Knöpfe passen so auch in die schmale Spalte am Rechner */
+  margin-bottom: var(--space-3);
 }
 
 .portion .tag-option {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 0.55rem;
+  padding: 0 var(--space-2);
 }
 
 .portion-count {
@@ -1068,18 +1079,18 @@ input, textarea {
   background: var(--surface);
   border: 1px solid var(--accent);
   border-radius: var(--radius-s);
-  padding: 0.15rem 0.4rem;
+  padding: var(--space-1) var(--space-2);
 }
 
 .ingredient-list .ingredient-unsure {
   background: rgba(235,201,97,0.2);
-  margin: 0 -0.5rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
+  margin: 0 calc(-1 * var(--space-2));
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
 }
 
 .step-note {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   font-size: var(--size-s);
   color: var(--text-muted);
 }
@@ -1117,7 +1128,7 @@ input, textarea {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 1rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+  padding: var(--space-4) var(--inset) calc(var(--space-6) + env(safe-area-inset-bottom));
 }
 
 .cook-status {
@@ -1127,11 +1138,11 @@ input, textarea {
 }
 
 .cook-ingredients {
-  margin: 0.75rem 0 1.25rem;
+  margin: var(--space-3) 0 var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
 }
 
 .cook-ingredients summary {
@@ -1150,11 +1161,11 @@ input, textarea {
 
 .cook-ingredients ul {
   list-style: none;
-  padding-bottom: 0.75rem;
+  padding-bottom: var(--space-3);
 }
 
 .cook-ingredients li {
-  padding: 0.4rem 0;
+  padding: var(--space-2) 0;
   font-size: var(--size-l);
 }
 
@@ -1162,7 +1173,7 @@ input, textarea {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .cook-steps li {
@@ -1180,8 +1191,8 @@ input, textarea {
 
 .cook-steps label {
   display: flex;
-  gap: 1rem;
-  padding: 1rem;
+  gap: var(--space-4);
+  padding: var(--space-4);
   font-size: var(--size-xl);
   line-height: 1.5;
   cursor: pointer;
@@ -1204,20 +1215,20 @@ input, textarea {
 }
 
 .cook-finished {
-  padding: 1.5rem 1rem;
+  padding: var(--space-5) var(--space-4);
   font-size: var(--size-xl);
   font-weight: 500;
 }
 
 .home-note {
-  margin: 0 1rem 1rem;
+  margin: 0 var(--side) var(--space-4);
   color: var(--text-muted);
 }
 
 .switch {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   min-height: 44px;
   font-size: var(--size-s);
   color: var(--text-muted);
@@ -1265,7 +1276,7 @@ input, textarea {
 .ingredient-check {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   min-height: 28px;
   cursor: pointer;
 }
@@ -1282,11 +1293,11 @@ input, textarea {
 
 .ingredients-copy {
   width: 100%;
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .ingredients-hint {
-  margin-top: 0.5rem;
+  margin-top: var(--space-2);
   font-size: var(--size-s);
   color: var(--text-muted);
 }
@@ -1294,8 +1305,8 @@ input, textarea {
 .steps-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding-left: 1.25rem;
+  gap: var(--space-4);
+  padding-left: var(--space-5);
 }
 
 .steps-list li {
@@ -1304,16 +1315,16 @@ input, textarea {
 }
 
 .detail-actions{
-  margin-top: 3rem;
+  margin-top: var(--space-7);
   display: flex;
-  gap: 1rem;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
 .delete-confirm {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
   font-size: var(--size-s);
 }
@@ -1380,7 +1391,7 @@ input, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.25rem;
+  padding: var(--space-4) var(--inset);
   border-bottom: 1px solid var(--glass-line);
 }
 
@@ -1392,7 +1403,7 @@ input, textarea {
 }
 
 .sheet-header > div { text-align: left; }
-.sheet-tools { display: flex; gap: 0.5rem; }
+.sheet-tools { display: flex; gap: var(--space-2); }
 
 .sheet-status {
   min-height: 1.3em;
@@ -1405,15 +1416,15 @@ input, textarea {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 1.25rem;
+  padding: var(--inset);
 }
 
 .sheet-note {
-  padding: 1.25rem;
+  padding: var(--inset);
 }
 
 .sheet-footer {
-  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  padding: var(--space-3) var(--inset) calc(var(--space-3) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--glass-line);
 }
 
@@ -1424,20 +1435,20 @@ input, textarea {
 .form-error {
   color: var(--error);
   font-size: var(--size-s);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.5rem;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
 }
 
 .form-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
-  gap: 0 1rem;
+  gap: 0 var(--space-4);
 }
 
 .form-group label,
@@ -1454,7 +1465,7 @@ input, textarea {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   font-size: var(--size-m); /* unter 16px zoomt iOS beim Antippen hinein */
   font-family: inherit;
   color: var(--text);
@@ -1470,16 +1481,16 @@ input, textarea {
 .image-upload-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .image-preview + .btn {
   align-self: flex-start;
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
 }
 
 .image-preview {
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
   width: 100%;
   max-height: 250px;
   object-fit: cover;
@@ -1501,14 +1512,14 @@ input, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: var(--space-6) var(--side);
 }
 
 .login-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-l);
-  padding: 2.5rem;
+  padding: var(--space-6);
   width: 100%;
   max-width: 420px;
   box-shadow: var(--shadow);
@@ -1518,20 +1529,20 @@ input, textarea {
   color: var(--text);
   font-size: var(--size-xl);
   font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
 }
 
 .login-subtitle {
   color: var(--text-muted);
   font-size: var(--size-m);
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-6);
   text-align: left;
 }
 
 .login-error {
   color: var(--error);
   font-size: var(--size-s);
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .login-card .btn--primary {
@@ -1541,7 +1552,7 @@ input, textarea {
 .login-back {
   width: 100%;
   justify-content: center;
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
 }
 
 /* ============================================
@@ -1562,14 +1573,14 @@ input, textarea {
   display: block;
   height: 1rem;
   width: 70%;
-  margin-top: 1rem;
+  margin-top: var(--space-4);
   border-radius: var(--radius-s);
 }
 
 .skeleton-line--short { width: 35%; }
 
-.detail-skeleton { padding: 0.5rem; }
-.detail-skeleton .skeleton-line { margin: 1.5rem 0.75rem 0; }
+.detail-skeleton { padding: var(--space-2); }
+.detail-skeleton .skeleton-line { margin: var(--space-5) calc(var(--side) - var(--space-2)) 0; }
 
 .detail-skeleton-hero {
   height: 340px;
@@ -1643,9 +1654,9 @@ input, textarea {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 1rem;
+  gap: 0 var(--space-4);
   max-width: 32rem;
-  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius);
   border: 1px solid var(--chip-border);
   background: var(--toast);
@@ -1658,7 +1669,7 @@ input, textarea {
 }
 
 .toast span {
-  padding: 0.6rem 0.65rem 0.6rem 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
   overflow-wrap: anywhere;
 }
 
@@ -1667,7 +1678,7 @@ input, textarea {
   isolation: isolate;
   overflow: hidden;
   min-height: 44px;
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
   border: 1px solid var(--chip-border);
   border-radius: var(--radius-s);
   background: var(--chip);
@@ -1694,6 +1705,12 @@ input, textarea {
    HANDY
    ============================================ */
 @media (max-width: 768px) {
+  :root {
+    --side: var(--space-4);
+    --inset: var(--space-4);
+  }
+  .detail-hero { --hero-side: var(--space-4); }
+
   /* Schwebt unten rechts, für Angemeldete über der Leiste */
   .cook-btn {
     position: fixed;
@@ -1710,17 +1727,15 @@ input, textarea {
   .profile-login { display: inline-flex; }
 
   .page-header {
-    padding: 1.25rem 1rem 0.75rem;
+    padding: var(--space-4) var(--side) var(--space-3);
     align-items: center;
   }
   .page-title { margin: 0; }
-  .filter-bar { padding: 0 0 1rem; gap: 0.75rem; }
-  .drafts { padding-bottom: 1rem; }
-  .drafts h2 { padding: 0 1rem; }
-  .drafts ul { padding: 2px 1rem; }
+  .filter-bar { padding: 0 0 var(--space-4); gap: var(--space-3); }
+  .drafts { padding-bottom: var(--space-4); }
   .search-input {
     width: auto;
-    margin: 0 1rem;
+    margin: 0 var(--side);
     font-size: var(--size-m);
   }
 
@@ -1728,7 +1743,7 @@ input, textarea {
   .filter-tags {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding: 0 1rem;
+    padding: 0 var(--side);
     scrollbar-width: none;
   }
   .filter-tags::-webkit-scrollbar { display: none; }
@@ -1736,11 +1751,11 @@ input, textarea {
 
   .recipe-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding: 0 1rem 1rem;
+    gap: var(--space-4);
+    padding: 0 var(--side) var(--space-4);
   }
 
-  .detail-content { padding: 1.5rem 1.25rem 5rem; }
+  .detail-content { padding: var(--space-5) var(--side) calc(48px + var(--space-6)); } /* unten Platz für „Kochen“ */
 
   body:has(.bottom-nav) .toast-area { bottom: calc(var(--bottomnav-height) + 1.25rem); }
   body:has(.cook-btn) .toast-area { bottom: calc(5rem + env(safe-area-inset-bottom)); }
@@ -1750,7 +1765,7 @@ input, textarea {
 /* Große Schrift oder Zoom im Browser: wenig Platz im Kopfbild. em richtet sich nach der Schrift des Geräts. */
 @media (max-width: 19.9em) {
   .detail-hero { --title-max: max(8vw, 20px); }
-  .detail-hero-overlay { padding: 12px 1rem calc(12px * (1 - var(--shrink, 0))); }
+  .detail-hero-overlay { padding: 12px var(--space-4) calc(12px * (1 - var(--shrink, 0))); }
   .detail-hero-overlay .recipe-card-tags { display: none; }
   .detail-title {
     top: 0.5rem;
