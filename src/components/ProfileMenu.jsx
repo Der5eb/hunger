@@ -34,17 +34,17 @@ function ProfileMenu() {
     return (
       <div className="profile-guest">
         <details className="profile" ref={menuRef}>
-          <summary aria-label="Darstellung"><SunMoon size={20} /></summary>
+          <summary className="round-btn" aria-label="Darstellung"><SunMoon size={20} /></summary>
           <div className="profile-menu"><ThemeSwitch /></div>
         </details>
-        <Link to="/login" className="profile-login" viewTransition><LogIn size={18} /> Login</Link>
+        <Link to="/login" className="btn btn--muted profile-login" viewTransition><LogIn size={18} /> Login</Link>
       </div>
     )
   }
 
   return (
     <details className="profile" ref={menuRef}>
-      <summary aria-label="Profil"><User size={20} /></summary>
+      <summary className="round-btn" aria-label="Profil"><User size={20} /></summary>
       <div className="profile-menu">
         <p>{user.user_metadata?.display_name || user.email}</p>
         <ThemeSwitch />

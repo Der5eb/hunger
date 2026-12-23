@@ -160,7 +160,7 @@ function Sheet({ slug, openedDraft }) {
           </div>
           <div className="sheet-tools">
             {hasDraft && (
-              <button className="round-btn" onClick={discard} aria-label="Entwurf löschen"><Trash2 size={18} /></button>
+              <button className="round-btn" onClick={discard} aria-label="Entwurf löschen"><Trash2 size={20} /></button>
             )}
             <button className="round-btn" onClick={requestClose} aria-label="Schließen"><X size={20} /></button>
           </div>

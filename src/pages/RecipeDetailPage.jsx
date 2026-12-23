@@ -165,7 +165,7 @@ function RecipeDetail({ slug }) {
                     <div ref={toolsRef} className="detail-tools">
                         {user && (
                             <Link to={{ search: '?form=bearbeiten' }} className="round-btn" aria-label="Bearbeiten" title="Bearbeiten">
-                                <Pencil size={18} />
+                                <Pencil size={20} />
                             </Link>
                         )}
                         <FavoriteButton recipe={recipe} />

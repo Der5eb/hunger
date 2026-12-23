@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, Images, Trash2 } from 'lucide-react'
+import { Camera, Check, Images, Trash2, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
@@ -170,8 +170,8 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
                   placeholder="Neuer Tag..."
                   aria-label="Neuer Tag"
                 />
-                <button type="button" className="tag-confirm" onClick={addNewTag} aria-label="Tag hinzufügen">✓</button>
-                <button type="button" className="tag-cancel" onClick={() => setShowNewTag(false)} aria-label="Abbrechen">✕</button>
+                <button type="button" className="btn btn--muted btn--icon" onClick={addNewTag} aria-label="Tag hinzufügen"><Check size={20} /></button>
+                <button type="button" className="btn btn--muted btn--icon" onClick={() => setShowNewTag(false)} aria-label="Abbrechen"><X size={20} /></button>
               </div>
             ) : (
               <button type="button" className="tag-option tag-option--add" onClick={() => setShowNewTag(true)}>
@@ -184,19 +184,19 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
         <div className="form-group">
           <span className="form-label">Bild</span>
           <div className="image-upload-buttons">
-            <label className="upload-btn">
-              <Camera size={20} /> Kamera
+            <label className="btn btn--muted">
+              <Camera size={18} /> Kamera
               <input type="file" accept="image/*" capture="environment" onChange={handleImageChange} hidden />
             </label>
-            <label className="upload-btn">
-              <Images size={20} /> Galerie
+            <label className="btn btn--muted">
+              <Images size={18} /> Galerie
               <input type="file" accept="image/*" onChange={handleImageChange} hidden />
             </label>
           </div>
           {imagePreview && (
             <>
               <img src={imagePreview} alt="Vorschau" className="image-preview" />
-              <button type="button" className="upload-btn" onClick={removeImage}><Trash2 size={18} /> Foto entfernen</button>
+              <button type="button" className="btn btn--muted" onClick={removeImage}><Trash2 size={18} /> Foto entfernen</button>
             </>
           )}
         </div>
@@ -218,7 +218,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
 
       <footer className="sheet-footer">
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="form-submit" onClick={handleSubmit} disabled={saving}>
+        <button className="btn btn--primary" onClick={handleSubmit} disabled={saving}>
           {saving ? 'Speichert...' : recipe ? 'Änderungen speichern' : 'Rezept speichern'}
         </button>
       </footer>

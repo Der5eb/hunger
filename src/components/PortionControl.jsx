@@ -17,9 +17,9 @@ function PortionControl({ items, factor, setFactor }) {
     const step = next => setFactor(Math.max(1, next) / portion.count)
     return (
       <div className="portion" role="group" aria-label="Menge">
-        <button className="portion-step" onClick={() => step(Math.ceil(count) - 1)} disabled={count <= 1} aria-label="Weniger"><Minus size={18} /></button>
+        <button className="btn btn--muted btn--icon" onClick={() => step(Math.ceil(count) - 1)} disabled={count <= 1} aria-label="Weniger"><Minus size={20} /></button>
         <span className="portion-count" aria-live="polite">{formatFactor(count)} {portion.label}</span>
-        <button className="portion-step" onClick={() => step(Math.floor(count) + 1)} aria-label="Mehr"><Plus size={18} /></button>
+        <button className="btn btn--muted btn--icon" onClick={() => step(Math.floor(count) + 1)} aria-label="Mehr"><Plus size={20} /></button>
         {factor !== 1 && reset}
       </div>
     )

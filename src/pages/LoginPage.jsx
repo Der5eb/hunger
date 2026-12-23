@@ -57,7 +57,7 @@ function LoginPage() {
 
         {error && <p className="login-error" role="alert">{error}</p>}
 
-        <button className="form-submit" disabled={loading}>
+        <button className="btn btn--primary" disabled={loading}>
           {loading ? 'Meldet an...' : 'Einloggen'}
         </button>
         <Link to="/" className="btn btn--muted login-back">Zu den Rezepten</Link>

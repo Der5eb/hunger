@@ -116,7 +116,7 @@ function Ingredients({ items, factor, setFactor }) {
       )}
       {shopping && (
         <div className="ingredients-shopping">
-          <button className="form-submit ingredients-copy" onClick={copy} disabled={count === 0}>
+          <button className="btn btn--primary ingredients-copy" onClick={copy} disabled={count === 0}>
             {status === 'kopiert' ? <Check size={18} /> : <Copy size={18} />}
             {status === 'kopiert' ? 'Kopiert'
               : count === 0 ? 'Alles schon da'

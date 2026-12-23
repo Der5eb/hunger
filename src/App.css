@@ -21,7 +21,7 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --nav: #ebc961;
   --nav-glass: rgba(255,255,255,0.86);
-  --nav-hover: rgba(0,0,0,0.1);
+  --nav-current: rgba(0,0,0,0.1);
   --nav-active: rgba(235,201,97,0.45);
   --glass: rgba(250,248,244,0.68);
   --glass-line: rgba(26,26,26,0.1);
@@ -43,6 +43,7 @@
   /* Zwei Schatten: was liegt und was schwebt */
   --shadow: 0 2px 12px rgba(0,0,0,0.08);
   --shadow-float: 0 4px 16px rgba(0,0,0,0.18);
+  --hover: rgba(0,0,0,0.07);
   --sidebar-width: 250px;
   --bottomnav-height: 80px;
 }
@@ -63,15 +64,16 @@
   --error: #f29a9a;
   --nav: #1c1f24;
   --nav-glass: rgba(34,38,45,0.82);
-  --nav-hover: rgba(235,201,97,0.16);
+  --nav-current: rgba(235,201,97,0.16);
   --nav-active: rgba(235,201,97,0.2);
   --glass: rgba(24,27,32,0.74);
   --glass-line: rgba(255,255,255,0.12);
-  --glass-btn: rgba(24,27,32,0.7);
+  --glass-btn: rgba(43,48,56,0.8);
   --toast: #353b45;
   --undo: rgba(235,201,97,0.35);
   --shadow: 0 2px 12px rgba(0,0,0,0.4);
   --shadow-float: 0 4px 16px rgba(0,0,0,0.45);
+  --hover: rgba(255,255,255,0.1);
 }
 
 .dark .sidebar-logo img { filter: invert(1); }
@@ -106,16 +108,6 @@ h1, h2, h3, h4, h5, h6 {
 
 input, textarea {
   caret-color: var(--accent);
-}
-
-/* Antippen gibt sofort sichtbar nach */
-.round-btn:active,
-.tag-option:active,
-.portion-step:active:not(:disabled),
-.cook-btn:active,
-.form-submit:active:not(:disabled),
-.btn:active {
-  transform: scale(0.96);
 }
 
 /* ============================================
@@ -196,11 +188,6 @@ input, textarea {
   align-items: center;
   border-radius: var(--radius-s);
   flex-shrink: 0;
-  transition: background 0.15s;
-}
-
-.sidebar-toggle:hover {
-  background: var(--nav-hover);
 }
 
 .sidebar-link {
@@ -218,7 +205,6 @@ input, textarea {
   background: none;
   border: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
   width: 100%;
   text-align: left;
   white-space: nowrap;
@@ -241,11 +227,7 @@ input, textarea {
 }
 
 
-.sidebar-link:hover,
-.sidebar-link--active {
-  background: var(--nav-hover);
-  color: var(--text);
-}
+.sidebar-link--active { background: var(--nav-current); }
 
 @media (max-width: 768px) {
   .sidebar {
@@ -274,12 +256,12 @@ input, textarea {
   line-height: 1.2;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s;
 }
 
-.theme-switch label:hover,
-.theme-switch label:has(:checked) {
-  background: var(--nav-hover);
+.theme-switch label:has(:checked) { background-color: var(--nav-current); }
+.profile-menu .theme-switch label:has(:checked) {
+  background-color: var(--gold);
+  color: var(--on-gold);
 }
 
 .theme-switch label:has(:focus-visible) {
@@ -341,7 +323,6 @@ input, textarea {
   cursor: pointer;
   padding: 0 0.25rem;
   font-weight: 500;
-  transition: color 0.15s;
 }
 
 .bottom-nav-link svg { flex-shrink: 0; }
@@ -363,6 +344,7 @@ input, textarea {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.5rem 1.2rem;
@@ -373,17 +355,25 @@ input, textarea {
   cursor: pointer;
   border: none;
   text-decoration: none;
-  transition: opacity 0.15s, background 0.15s, transform 0.15s;
+}
+
+.btn--primary {
+  min-height: 48px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: var(--size-m);
+}
+
+/* Nur ein Symbol */
+.btn--icon {
+  width: 44px;
+  padding: 0;
 }
 
 .btn--muted {
   background: var(--chip);
   color: var(--text);
   border: 1px solid var(--chip-border);
-}
-
-.btn--muted:hover {
-  border-color: var(--gold);
 }
 
 /* ============================================
@@ -420,17 +410,7 @@ input, textarea {
 
 .profile-guest .profile { position: static; }
 
-.profile summary {
-  list-style: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--gold-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
+.profile summary { list-style: none; }
 
 .profile summary::-webkit-details-marker {
   display: none;
@@ -478,19 +458,7 @@ input, textarea {
   cursor: pointer;
 }
 
-.profile-login {
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding: 0 1rem;
-  border-radius: var(--round);
-  background: var(--gold-light);
-  color: var(--text);
-  text-decoration: none;
-  font-size: var(--size-s);
-  font-weight: 500;
-  white-space: nowrap;
-}
+.btn.profile-login { white-space: nowrap; }
 
 .page-title {
   font-size: var(--size-xxl);
@@ -564,10 +532,7 @@ input, textarea {
   border-radius: var(--radius);
   color: var(--text);
   text-decoration: none;
-  transition: background 0.15s;
 }
-
-.draft:hover { background: var(--chip); }
 
 .draft-image {
   flex: 0 0 48px;
@@ -739,27 +704,26 @@ input, textarea {
 }
 
 .tag-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 40px;
   background: var(--chip);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
+  color: var(--text);
+  border: 1px solid var(--chip-border);
   border-radius: var(--radius-s);
   padding: 0.3rem 0.75rem;
   font-size: var(--size-s);
   font-family: inherit;
+  font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
-}
-
-.tag-option:hover {
-  border-color: var(--gold);
-  color: var(--text);
 }
 
 .tag-option--active {
   background: var(--gold);
   color: var(--on-gold);
   border-color: var(--gold);
-  font-weight: 500;
 }
 
 .tag-option--add {
@@ -775,7 +739,13 @@ input, textarea {
   align-items: center;
 }
 
-.tag-new-input input {
+.tag-new-input .btn {
+  flex-shrink: 0;
+  width: 40px;
+  min-height: 40px;
+}
+
+.form-group .tag-new-input input {
   border: 1px solid var(--gold);
   border-radius: var(--radius-s);
   padding: 0.3rem 0.6rem;
@@ -783,11 +753,9 @@ input, textarea {
   font-family: inherit;
   color: var(--text);
   background: var(--surface);
-  width: 120px;
+  width: 12rem;
+  height: 40px;
 }
-
-.tag-confirm { color: var(--text); background: none; border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0.3rem 0.5rem; cursor: pointer; }
-.tag-cancel { color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0.3rem 0.5rem; cursor: pointer; }
 
 /* ============================================
    RUNDE BUTTONS (Zurück, Bearbeiten, Favorit, Teilen, Schließen)
@@ -808,13 +776,6 @@ input, textarea {
   color: var(--text);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-@media (hover: hover) {
-  .round-btn:hover:not(:active) {
-    transform: scale(1.1);
-  }
 }
 
 .heart-pop {
@@ -999,7 +960,6 @@ input, textarea {
   font-weight: 500;
   text-decoration: none;
   box-shadow: var(--shadow-float);
-  transition: transform 0.15s;
   view-transition-name: cook;
 }
 
@@ -1050,31 +1010,9 @@ input, textarea {
 }
 
 .portion .tag-option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
   min-width: 44px;
   min-height: 44px;
   padding: 0 0.55rem;
-}
-
-.portion-step {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip);
-  color: var(--text);
-  border: 1px solid var(--chip-border);
-  border-radius: var(--radius-s);
-  cursor: pointer;
-}
-
-.portion-step:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
 }
 
 .portion-count {
@@ -1386,10 +1324,6 @@ input, textarea {
   border: none;
 }
 
-.btn--danger:hover {
-  opacity: 0.9;
-}
-
 /* ============================================
    FORMS (Neu & Edit)
    ============================================ */
@@ -1483,7 +1417,7 @@ input, textarea {
   border-top: 1px solid var(--glass-line);
 }
 
-.sheet-footer .form-submit {
+.sheet-footer .btn--primary {
   width: 100%;
 }
 
@@ -1539,27 +1473,7 @@ input, textarea {
   gap: 0.75rem;
 }
 
-.upload-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--chip);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-s);
-  padding: 0.6rem 1.2rem;
-  font-size: var(--size-s);
-  font-family: inherit;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.upload-btn:hover {
-  border-color: var(--gold);
-  color: var(--text);
-}
-
-.image-preview + .upload-btn {
+.image-preview + .btn {
   align-self: flex-start;
   margin-top: 0.75rem;
 }
@@ -1573,37 +1487,9 @@ input, textarea {
   border: 1px solid var(--border);
 }
 
-.form-submit{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 46px;
-  background: var(--gold);
-  border: 0;
-  border-radius: var(--radius-s);
-  padding: 0.6rem 1.2rem;
-  font-size: var(--size-m);
-  font-weight: 500;
-  font-family: inherit;
-  color: var(--on-gold);
-  cursor: pointer;
-  transition: opacity 0.15s, transform 0.15s;
-}
-
-.form-submit:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.form-submit:hover{
-  opacity: 0.9;
-}
 /* Auf dem Milchglas brauchen Beschriftungen mehr Kontrast */
 .sheet .form-group label,
-.sheet .form-label,
-.sheet .upload-btn,
-.sheet .tag-option:not(.tag-option--active) {
+.sheet .form-label {
   color: var(--text);
 }
 
@@ -1648,7 +1534,7 @@ input, textarea {
   margin-bottom: 1rem;
 }
 
-.login-card .form-submit {
+.login-card .btn--primary {
   width: 100%;
 }
 
@@ -1656,12 +1542,6 @@ input, textarea {
   width: 100%;
   justify-content: center;
   margin-top: 0.75rem;
-}
-
-a.form-submit {
-  display: block;
-  text-align: center;
-  text-decoration: none;
 }
 
 /* ============================================
@@ -1803,7 +1683,7 @@ a.form-submit {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--undo);
+  background: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--undo);
   transform-origin: left;
   animation: run-out var(--total) var(--elapsed) linear both;
 }
@@ -1824,13 +1704,7 @@ a.form-submit {
     bottom: calc(var(--bottomnav-height) + 1.25rem);
   }
 
-  .sheet .tag-option,
-  .tag-new-input input,
-  .tag-confirm,
-  .tag-cancel { min-height: 40px; }
-  .tag-confirm,
-  .tag-cancel { min-width: 40px; }
-  .tag-new-input input { font-size: var(--size-m); }
+  .form-group .tag-new-input input { font-size: var(--size-m); }
 
   .profile { display: block; }
   .profile-login { display: inline-flex; }
@@ -1858,10 +1732,7 @@ a.form-submit {
     scrollbar-width: none;
   }
   .filter-tags::-webkit-scrollbar { display: none; }
-  .filter-tags .tag-option {
-    flex-shrink: 0;
-    min-height: 40px;
-  }
+  .filter-tags .tag-option { flex-shrink: 0; }
 
   .recipe-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1907,4 +1778,43 @@ h1:focus,
 
 @media (max-width: 374px) {
   .page-title { font-size: var(--size-xl); }
+}
+
+/* ============================================
+   ZUSTÄNDE: eine Regel für alles, was man antippen kann
+   Maus darüber tönt, Drücken gibt nach, gesperrt ist blass. Schwebendes wächst zusätzlich ein wenig.
+   Steht am Ende, damit background in den Regeln oben die Tönung nicht löscht.
+   ============================================ */
+@property --tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+:is(.btn, .round-btn, .cook-btn, .tag-option, .draft, .sidebar-link, .sidebar-toggle, .bottom-nav-link,
+  .theme-switch label, .profile-menu button, .cook-ingredients summary, .toast button) {
+  background-image: linear-gradient(var(--tint, transparent), var(--tint, transparent));
+  transition: --tint 0.15s, background-color 0.15s, color 0.15s, transform 0.15s var(--ease-out);
+
+  &:active { transform: scale(0.97); }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+/* Nur mit Maus: am Handy bliebe der Zustand nach dem Antippen hängen */
+@media (hover: hover) {
+  :is(.btn, .round-btn, .cook-btn, .tag-option, .draft, .sidebar-link, .sidebar-toggle, .bottom-nav-link,
+    .theme-switch label, .profile-menu button, .cook-ingredients summary, .toast button):hover:not(:disabled) {
+    --tint: var(--hover);
+  }
+
+  :is(.round-btn, .cook-btn):hover:not(:active) { transform: scale(1.05); }
+
+  .amount:hover { text-decoration-style: solid; }
+
+  :is(.ingredient-check, .cook-steps label):hover input { border-color: var(--accent); }
 }

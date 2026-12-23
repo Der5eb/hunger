@@ -26,7 +26,7 @@ export default function ShareButton({ title }) {
 
   return (
     <button onClick={handleShare} className="round-btn" title="Teilen" aria-label={shared ? 'Link kopiert' : 'Teilen'}>
-      {shared ? <Check size={18} /> : <Share2 size={18} style={{ position: 'relative', left: '-1px' }} />}
+      {shared ? <Check size={20} /> : <Share2 size={20} style={{ position: 'relative', left: '-1px' }} />}
     </button>
   );
 }

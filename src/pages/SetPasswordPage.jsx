@@ -65,7 +65,7 @@ function SetPasswordPage() {
             Dieser Link ist abgelaufen oder wurde schon benutzt. Links zum Zurücksetzen gelten nur einmal und nur für kurze Zeit.
             Lass dir einen neuen schicken und öffne ihn direkt.
           </p>
-          <Link to="/login" className="form-submit">Zum Login</Link>
+          <Link to="/login" className="btn btn--primary">Zum Login</Link>
         </div>
       </div>
     )
@@ -104,7 +104,7 @@ function SetPasswordPage() {
         {error && <p className="login-error" role="alert">{error}</p>}
 
         <button
-          className="form-submit"
+          className="btn btn--primary"
           disabled={loading || !password}
         >
           {loading ? 'Speichert...' : 'Passwort speichern'}
