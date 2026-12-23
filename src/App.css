@@ -1212,7 +1212,7 @@ input, textarea {
   font-weight: 500;
 }
 
-.offline-note {
+.home-note {
   margin: 0 1rem 1rem;
   color: var(--text-muted);
 }

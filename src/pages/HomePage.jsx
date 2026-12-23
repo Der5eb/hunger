@@ -70,9 +70,11 @@ function HomePage() {
         </div>
       </div>
 
-      {failed && <p className="offline-note" role="status">Keine Verbindung. Du siehst den zuletzt geladenen Stand.</p>}
+      {failed && <p className="home-note" role="status">Keine Verbindung. Du siehst den zuletzt geladenen Stand.</p>}
 
       {!search && activeTags.length === 0 && <DraftList />}
+
+      {filtered[0]?.similar && <p className="home-note" role="status">Kein genauer Treffer, aber vielleicht meinst du:</p>}
 
       <div className="recipe-grid">
         {filtered.map(({ recipe, hits }) => <RecipeCard key={recipe.id} recipe={recipe} hits={hits} />)}

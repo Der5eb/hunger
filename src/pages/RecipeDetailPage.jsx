@@ -9,6 +9,7 @@ import FavoriteButton from "../components/FavoriteButton";
 import Ingredients from "../components/Ingredients";
 import ShareButton from '../components/ShareButton';
 import { DetailSkeleton } from '../components/Skeletons';
+import { loadCooking, saveCooking } from '../lib/cooking';
 import { useLeave } from '../lib/useLeave';
 
 const HERO_MAX = 340;
@@ -26,8 +27,7 @@ function RecipeDetailPage() {
 
 function RecipeDetail({ slug }) {
     const cooking = useSearchParams()[0].has('kochen');
-    const [factor, setFactor] = useState(1); // Menge im Verhältnis zum Rezept
-    const [doneSteps, setDoneSteps] = useState(new Set());
+    const [{ factor, done }, setCooking] = useState(() => loadCooking(slug)); // factor: Menge im Verhältnis zum Rezept
     const { user } = useAuth()
     const { recipes, fresh, failed, reload } = useRecipes()
     const navigate = useNavigate()
@@ -45,6 +45,13 @@ function RecipeDetail({ slug }) {
     const toolsRef = useRef(null);
 
     const recipe = recipes?.find(r => r.slug === slug);
+
+    function updateCooking(change) {
+        const next = { factor, done, ...change };
+        setCooking(next);
+        saveCooking(slug, { ...next, steps: recipe.steps?.length || Infinity });
+    }
+    const setFactor = next => updateCooking({ factor: next });
 
     async function handleDelete() {
         // single() meldet auch den Fall, dass ohne gültige Anmeldung nichts gelöscht wurde.
@@ -204,7 +211,7 @@ function RecipeDetail({ slug }) {
             </div>
         </div>
         {cooking && recipe.steps?.length > 0 && (
-            <CookMode recipe={recipe} factor={factor} stepNote={stepNote} done={doneSteps} setDone={setDoneSteps} />
+            <CookMode recipe={recipe} factor={factor} stepNote={stepNote} done={done} setDone={next => updateCooking({ done: next })} />
         )}
     </div>
 );

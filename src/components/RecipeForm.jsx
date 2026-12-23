@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useRecipes } from '../context/RecipesContext'
 import { uploadImage } from '../lib/image'
-import { toLines, uniqueSlug } from '../lib/recipe'
+import { stepLines, toLines, uniqueSlug } from '../lib/recipe'
 
 // Ohne recipe wird ein neues Rezept angelegt, sonst das vorhandene geändert.
 // draft ist der Inhalt eines Entwurfs. onChange bekommt den Inhalt des Formulars.
@@ -72,7 +72,7 @@ function RecipeForm({ recipe, draft, onDirty, onChange, onSaved }) {
       duration: values.duration,
       tags,
       ingredients: toLines(values.ingredients),
-      steps: toLines(values.steps),
+      steps: stepLines(values.steps),
     }
 
     if (imageFile) {
