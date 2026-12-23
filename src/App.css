@@ -984,8 +984,9 @@ input, textarea {
 
 .cook-btn {
   position: absolute;
-  right: var(--hero-side);
-  bottom: 1.5rem;
+  /* Gleicher Rand wie die runden Knöpfe oben, im geschrumpften Kopfbild (100px) senkrecht mittig */
+  right: 1rem;
+  bottom: calc(1rem + (26px - 1rem) * var(--shrink, 0));
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
