@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { isHeading } from '../lib/recipe'
 import { scaleLine } from '../lib/amounts'
 import { useModal } from '../lib/focus'
@@ -81,7 +81,7 @@ function CookMode({ recipe, factor, stepNote, done, setDone }) {
         </p>
         {recipe.ingredients?.length > 0 && (
           <details className="cook-ingredients">
-            <summary>Zutaten</summary>
+            <summary>Zutaten <ChevronDown size={20} /></summary>
             <ul>
               {recipe.ingredients.map((item, i) => (
                 <li key={i} className={isHeading(item) ? 'ingredient-heading' : undefined}>{scaleLine(item, factor).text}</li>

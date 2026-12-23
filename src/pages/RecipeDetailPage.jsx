@@ -14,7 +14,8 @@ import { useLeave } from '../lib/useLeave';
 
 const HERO_MAX = 340;
 const HERO_MIN = 100;
-const SCROLL_RANGE = 240;
+const HERO_MIN_PHONE = 64; // am Handy zählt jede Zeile, „Kochen“ sitzt dort nicht im Bild
+const PHONE = matchMedia('(max-width: 768px) and (min-width: 20em)'); // bei großer Schrift braucht der Titel mehr Platz
 const placeholder = `${import.meta.env.BASE_URL}placeholder.webp`;
 
 // Mengen im Text der Zubereitung, z. B. "200 ml Wasser"
@@ -70,11 +71,15 @@ function RecipeDetail({ slug }) {
         const onScroll = () => {
             if (rafRef.current) return;
             rafRef.current = requestAnimationFrame(() => {
-                const progress = Math.min(scrollContainer.scrollTop / SCROLL_RANGE, 1);
+                const heroMin = PHONE.matches ? HERO_MIN_PHONE : HERO_MIN;
+                const progress = Math.min(scrollContainer.scrollTop / (HERO_MAX - heroMin), 1);
 
                 // Hero-Höhe
-                const heroHeight = HERO_MAX - (HERO_MAX - HERO_MIN) * progress;
-                if (heroRef.current) heroRef.current.style.height = `${heroHeight}px`;
+                const heroHeight = HERO_MAX - (HERO_MAX - heroMin) * progress;
+                if (heroRef.current) {
+                    heroRef.current.style.height = `${heroHeight}px`;
+                    heroRef.current.style.setProperty('--shrink', progress);
+                }
 
                 // Bild: leicht nach oben verschieben für Parallax
                 const imgScale = 1 + 0.15 * (1 - progress);
@@ -85,7 +90,13 @@ function RecipeDetail({ slug }) {
                 // Dreizeilige Titel (Handy) müssen kleiner werden, um ins geschrumpfte Bild zu passen
                 const isLong = scrollContainer.clientWidth < 600 && titleEl?.textContent.length > 40;
                 const titleSize = 2 - (2 - (isLong ? 1.125 : 1.375)) * progress;
-                if (titleEl) titleEl.style.fontSize = `min(${titleSize}rem, var(--title-max, 11vw))`;
+                if (titleEl) {
+                    titleEl.style.fontSize = `min(${titleSize}rem, var(--title-max, 11vw))`;
+                    titleEl.style.webkitLineClamp = progress === 1 && PHONE.matches ? 2 : '';
+                    // Rutscht beim Schrumpfen in die Mitte des Balkens
+                    const middle = (heroMin - titleEl.offsetHeight) / 2;
+                    titleEl.style.top = progress ? `calc(1.5rem * ${1 - progress} + ${middle * progress}px)` : '';
+                }
 
                 // Meta/Tags/Buttons ausblenden
                 const metaOpacity = Math.max(0, 1 - progress * 2);
