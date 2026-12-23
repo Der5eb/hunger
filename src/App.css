@@ -997,7 +997,7 @@ input, textarea {
 }
 
 /* Die Mütze ist unten schwerer und wirkt mittig gesetzt zu tief. */
-.cook-btn svg { transform: translateY(-2px); }
+.cook-btn svg { transform: translateY(-1px); }
 
 /* Portionsrechner */
 .portion {
